@@ -4,32 +4,11 @@ import { siteConfig } from "@/config/site";
 import { CopyPhone } from "@/components/ui/copy-phone";
 
 export function Footer() {
-  const comp0 = siteConfig.companies[0];
-  const comp1 = siteConfig.companies[1];
-  const comp2 = siteConfig.companies[2];
-  const comp3 = siteConfig.companies[3];
-
-  const companiesList = [
-    {
-      name: comp0?.name || "Omar & Partners",
-      description: comp0?.description || "Holding Company",
-      email: "info@onp-bd.com",
-    },
-    {
-      name: comp1?.name || "Kolpoporishor",
-      description: comp1?.description || "Consultancy",
-      email: "kolpoporishor@gmail.com",
-    },
-    {
-      name: comp2?.name || "Kolpokowsol",
-      description: comp2?.description || "Consultancy & Construction",
-      email: "kolpokowsol@gmail.com",
-    },
-    {
-      name: comp3?.name || "INEX",
-      description: comp3?.description || "Building Materials — Coming Soon",
-      email: "inexmgt.bd@gmail.com",
-    },
+  const contactEmails = [
+    "info@onp-bd.com",
+    "kolpoporishor@gmail.com",
+    "kolpokowsol@gmail.com",
+    "inexmgt.bd@gmail.com",
   ];
 
   return (
@@ -49,17 +28,17 @@ export function Footer() {
       <div className="relative z-10 container mx-auto px-6 md:px-14 pt-32 pb-16">
 
         {/* Top section */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-12 md:gap-10 pb-24 border-b border-background/10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-10 md:gap-8 pb-20 border-b border-background/10">
 
           {/* Column 1: Brand */}
-          <div className="md:col-span-3 flex flex-col gap-6">
+          <div className="sm:col-span-2 md:col-span-4 flex flex-col gap-6">
             <Link href="/" className="flex flex-col gap-5 items-start group">
               <Image
                 src="/onp.svg"
                 alt="ONP"
-                width={80}
-                height={80}
-                className="w-20 h-20 object-contain shrink-0"
+                width={112}
+                height={112}
+                className="w-24 h-24 md:w-28 md:h-28 object-contain shrink-0"
               />
               <span className="font-heading text-2xl font-bold tracking-tighter uppercase text-background">
                 Omar &amp; Partners
@@ -91,30 +70,27 @@ export function Footer() {
             </nav>
           </div>
 
-          {/* Column 3: Companies (Single Column) */}
-          <div className="md:col-span-4 flex flex-col gap-5">
-            <h4 className="text-xs font-semibold uppercase tracking-[0.25em] text-background/40">Companies</h4>
-            <div className="flex flex-col gap-4 text-sm font-normal leading-relaxed">
-              {companiesList.map((company, idx) => (
-                <div key={company.email} className={idx > 0 ? "pt-3" : ""}>
-                  <p className="font-medium text-background/80 uppercase tracking-widest text-xs mb-1">
-                    {company.name} {company.description ? `(${company.description})` : ""}
-                  </p>
-                  <a
-                    href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(company.email)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block text-xs font-mono text-background/60 hover:text-background transition-colors"
-                  >
-                    {company.email}
-                  </a>
-                </div>
-              ))}
-            </div>
+          {/* Column 3: Legal */}
+          <div className="md:col-span-2 flex flex-col gap-5">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.25em] text-background/40">Legal</h4>
+            <nav className="flex flex-col gap-4">
+              <Link href="/legal/privacy-policy" className="text-sm text-background/70 hover:text-background transition-colors uppercase tracking-wide font-medium">
+                Privacy
+              </Link>
+              <Link href="/legal/terms-and-conditions" className="text-sm text-background/70 hover:text-background transition-colors uppercase tracking-wide font-medium">
+                Terms
+              </Link>
+              <Link href="/legal/cookie-policy" className="text-sm text-background/70 hover:text-background transition-colors uppercase tracking-wide font-medium">
+                Cookies
+              </Link>
+              <Link href="/admin/login" className="text-sm text-background/70 hover:text-background transition-colors uppercase tracking-wide font-medium">
+                Admin
+              </Link>
+            </nav>
           </div>
 
-          {/* Column 4: Address & Phone Number */}
-          <div className="md:col-span-3 flex flex-col gap-5">
+          {/* Column 4: Office (Address, Phone & Emails) */}
+          <div className="sm:col-span-2 md:col-span-4 flex flex-col gap-5">
             <h4 className="text-xs font-semibold uppercase tracking-[0.25em] text-background/40">Office</h4>
             <div className="flex flex-col gap-5 text-sm font-normal leading-relaxed">
               <div>
@@ -126,24 +102,41 @@ export function Footer() {
               </div>
 
               <CopyPhone phone="+8801711828646" />
+
+              <div>
+                <p className="font-medium text-background/80 uppercase tracking-widest text-[10px] mb-1.5">Email</p>
+                <div className="flex flex-col gap-1.5">
+                  {contactEmails.map((email) => (
+                    <a
+                      key={email}
+                      href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block w-fit text-xs font-mono text-background/70 hover:text-background hover:underline underline-offset-4 transition-colors"
+                    >
+                      {email}
+                    </a>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
 
         </div>
 
         {/* Bottom bar */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-10">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8">
           <p className="text-xs text-background/40 uppercase tracking-widest font-medium">
             &copy; {new Date().getFullYear()} {" "} | Omar &amp; Partners | All rights reserved.
           </p>
-          <div className="flex gap-8 text-xs text-background/40 uppercase tracking-widest font-medium">
-            <Link href="/legal/privacy-policy" className="hover:text-background transition-colors">Privacy</Link>
-            <Link href="/legal/terms-and-conditions" className="hover:text-background transition-colors">Terms</Link>
-            <Link href="/legal/cookie-policy" className="hover:text-background transition-colors">Cookies</Link>
-            <Link href="/admin/login" className="hover:text-background transition-colors opacity-60 hover:opacity-100">Admin</Link>
-          </div>
           <p className="text-xs text-background/40 uppercase tracking-widest font-medium">
-            Made by <span className="text-primary font-semibold">COLDLABS</span>
+            Made by{" "}
+            <a
+              href="#"
+              className="text-primary font-semibold hover:underline underline-offset-4 transition-colors"
+            >
+              COLDLABS
+            </a>
           </p>
         </div>
       </div>

@@ -13,8 +13,8 @@ export const contactFaqs: FaqItem[] = [
     answer: "Yes. Use the inquiry form and select the most relevant division, or mention your multi-service interest in the message body and our team will coordinate across divisions.",
   },
   {
-    question: "Do you work with international clients?",
-    answer: "Absolutely. Omar & Partners operates across 18 countries. Our teams in New York, London, Dhaka, and Dubai serve clients globally with localized expertise.",
+    question: "Does Omar & Partners work across different cities in Bangladesh?",
+    answer: "Yes. While headquartered in Chattogram, Omar & Partners works across different cities throughout Bangladesh, delivering architectural, interior, and construction projects nationwide with localized expertise.",
   },
   {
     question: "How do I request a quotation for materials?",

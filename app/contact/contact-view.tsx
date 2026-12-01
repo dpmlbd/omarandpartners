@@ -79,6 +79,14 @@ export function ContactView() {
     "Omar & Partners": "/onp.svg",
   };
 
+  const DIVISION_EMAILS: Record<string, string> = {
+    "Kolpoporishor": "kolpoporishor@gmail.com",
+    "Kolpoporisor": "kolpoporishor@gmail.com",
+    "Kolpokowsol": "kolpokowsol@gmail.com",
+    "INEX": "inexmgt.bd@gmail.com",
+    "Omar & Partners": PRIMARY_CONTACT_EMAIL,
+  };
+
   const validateField = (name: keyof ContactFormValues, value: string) => {
     const singleFieldSchema = contactSchema.pick({ [name]: true } as Record<keyof ContactFormValues, true>);
     const result = singleFieldSchema.safeParse({ [name]: value });
@@ -197,7 +205,7 @@ export function ContactView() {
     .map((c, i) => ({
       tag: c.description,
       title: c.name,
-      email: PRIMARY_CONTACT_EMAIL,
+      email: DIVISION_EMAILS[c.name] || PRIMARY_CONTACT_EMAIL,
       logo: DIVISION_LOGOS[c.name] || "/onp.svg",
       href: c.href,
       footer: `0${i + 1}_${c.name.slice(0, 2).toUpperCase()}`,
@@ -224,14 +232,15 @@ export function ContactView() {
       <section id="contact-form" className="py-24 md:py-36 border-b border-border">
         <div className="container mx-auto px-6 md:px-14">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
-            <div className="md:col-span-2 flex flex-row md:flex-col items-center md:items-start gap-3 pt-1">
-              <span className="font-mono text-[10px] text-muted-foreground tracking-widest">01</span>
-              <span className="w-12 h-[1px] md:w-[1px] md:h-12 bg-border" />
-              <span className="text-[10px] uppercase tracking-widest text-muted-foreground hidden md:block">Inquiry</span>
-            </div>
+            <div className="md:col-span-8 flex flex-col md:flex-row items-start gap-4 md:gap-6">
+              <div className="flex flex-row md:flex-col items-center md:items-start gap-3 pt-1 shrink-0">
+                <span className="font-mono text-[10px] text-muted-foreground tracking-widest">01</span>
+                <span className="w-12 h-[1px] md:w-[1px] md:h-12 bg-border" />
+                <span className="text-[10px] uppercase tracking-widest text-muted-foreground hidden md:block">Inquiry</span>
+              </div>
 
-            <div className="md:col-span-6 pr-0 md:pr-8">
-              <ScrollReveal>
+              <div className="flex-1 w-full pr-0 md:pr-4">
+                <ScrollReveal>
                 <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="flex flex-col gap-1.5">
@@ -292,9 +301,6 @@ export function ContactView() {
                   <div className="flex flex-col gap-1.5">
                     <label htmlFor="company" className="text-xs uppercase tracking-widest text-muted-foreground flex items-center justify-between">
                       <span>Inquiry Division</span>
-                      <span className="text-[10px] text-primary font-mono">
-                        {PRIMARY_CONTACT_EMAIL}
-                      </span>
                     </label>
                     <select
                       id="company"
@@ -310,16 +316,6 @@ export function ContactView() {
                         </option>
                       ))}
                     </select>
-
-                    <div className="flex items-center justify-between px-3 py-2 bg-secondary/30 border border-border/70 text-xs">
-                      <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                        All inquiries routed directly to:
-                      </span>
-                      <span className="font-mono text-primary text-[11px] font-medium flex items-center gap-1.5">
-                        <RiMailLine size={13} />
-                        {PRIMARY_CONTACT_EMAIL}
-                      </span>
-                    </div>
                   </div>
 
                   <div className="flex flex-col gap-1.5">
@@ -409,6 +405,7 @@ export function ContactView() {
                   </button>
                 </form>
               </ScrollReveal>
+              </div>
             </div>
 
             <div className="md:col-span-4 border-l border-border pl-8 md:pl-12 flex flex-col gap-8">
@@ -527,12 +524,14 @@ export function ContactView() {
         <div className="container mx-auto px-6 md:px-14">
           <SectionHeader index="03" title="Frequently Asked Questions" subtitle="Quick answers to common questions about working with us." />
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-            <div className="md:col-span-2 hidden md:block" />
-            <div className="md:col-span-8 flex flex-col gap-px border border-border">
+          <div className="w-full flex flex-col divide-y divide-border border border-border">
               {faqs.map((faq, i) => (
                 <div key={i} className="bg-background">
-                  <button onClick={() => toggleFaq(i)} className="w-full flex items-center justify-between p-6 md:p-8 text-left hover:bg-secondary/20 transition-colors duration-300">
+                  <button
+                    type="button"
+                    onClick={() => toggleFaq(i)}
+                    className="w-full flex items-center justify-between p-6 md:p-8 text-left hover:bg-secondary/20 transition-colors duration-300 cursor-pointer"
+                  >
                     <span className="font-heading text-base md:text-lg font-medium tracking-tight pr-4">{faq.question}</span>
                     <motion.div animate={{ rotate: openFaq === i ? 180 : 0 }} transition={{ duration: 0.3 }} className="shrink-0 text-muted-foreground">
                       <RiArrowDownSLine size={20} />
@@ -543,7 +542,6 @@ export function ContactView() {
                   </motion.div>
                 </div>
               ))}
-            </div>
           </div>
         </div>
       </section>

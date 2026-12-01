@@ -26,15 +26,19 @@ export function TestimonialsSection({
   title = "Client Voices",
   subtitle = "Trusted by industry leaders across the globe.",
 }: TestimonialsSectionProps) {
+  if (!testimonials || testimonials.length === 0) {
+    return null;
+  }
+
   return (
     <section className="py-24 md:py-36 border-b border-border bg-secondary/10">
       <div className="container mx-auto px-6 md:px-14">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-end mb-16">
-          <div className="md:col-span-2 flex flex-row md:flex-col items-center md:items-start gap-3">
+        <div className="flex flex-col md:flex-row md:items-end gap-4 mb-16">
+          <div className="flex flex-row md:flex-col items-center md:items-start gap-3 shrink-0">
             <span className="font-mono text-[10px] text-muted-foreground tracking-widest">{index}</span>
             <span className="w-12 h-[1px] md:w-[1px] md:h-12 bg-border" />
           </div>
-          <div className="md:col-span-8">
+          <div>
             <h2 className="font-heading text-3xl md:text-5xl font-semibold tracking-tighter uppercase">{title}</h2>
             <p className="mt-3 text-muted-foreground text-sm max-w-lg">{subtitle}</p>
           </div>

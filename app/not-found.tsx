@@ -7,20 +7,22 @@ export default function NotFound() {
       <div className="container mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
 
-          {/* Label index */}
-          <div className="md:col-span-2 flex flex-row md:flex-col items-center md:items-start gap-3 pt-1">
-            <span className="font-mono text-[10px] text-primary tracking-widest font-semibold">[ERROR_404]</span>
-            <span className="w-12 h-[1px] md:w-[1px] md:h-12 bg-border" />
-          </div>
+          <div className="md:col-span-8 flex flex-col md:flex-row items-start gap-4 md:gap-6">
+            {/* Label index */}
+            <div className="flex flex-row md:flex-col items-center md:items-start gap-3 pt-1 shrink-0">
+              <span className="font-mono text-[10px] text-primary tracking-widest font-semibold">[ERROR_404]</span>
+              <span className="w-12 h-[1px] md:w-[1px] md:h-12 bg-border" />
+            </div>
 
-          {/* Heading */}
-          <div className="md:col-span-6">
-            <h1 className="font-heading text-6xl md:text-8xl font-semibold tracking-tighter uppercase leading-[0.9]">
-              Page Not<br />Found
-            </h1>
-            <p className="mt-6 text-muted-foreground text-sm md:text-base font-light leading-relaxed max-w-sm">
-              The page you are looking for does not exist, has been removed, or has had its name changed.
-            </p>
+            {/* Heading */}
+            <div>
+              <h1 className="font-heading text-6xl md:text-8xl font-semibold tracking-tighter uppercase leading-[0.9]">
+                Page Not<br />Found
+              </h1>
+              <p className="mt-6 text-muted-foreground text-sm md:text-base font-light leading-relaxed max-w-sm">
+                The page you are looking for does not exist, has been removed, or has had its name changed.
+              </p>
+            </div>
           </div>
 
           {/* CTA Link */}

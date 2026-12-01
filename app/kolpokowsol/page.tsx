@@ -34,7 +34,7 @@ export default function KolpokowsolPage() {
     <div className="flex flex-col w-full overflow-hidden">
 
       {/* ── HERO SECTION ──────────────────────────────────────── */}
-      <section className="relative w-full overflow-hidden" style={{ height: "100vh", minHeight: "700px" }}>
+      <section className="relative w-full overflow-hidden -mt-24" style={{ height: "100vh", minHeight: "700px" }}>
 
         {/* Full-bleed background image */}
         <motion.div
@@ -54,18 +54,17 @@ export default function KolpokowsolPage() {
         </motion.div>
 
         {/* Dark overlays for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/70 z-[1]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-transparent z-[1]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70 z-[1]" />
 
         {/* Text content overlaid on image */}
-        <div className="relative z-10 h-full flex items-center pt-20 container mx-auto px-6 md:px-14">
-          <div className="flex flex-col w-full max-w-5xl">
+        <div className="relative z-10 h-full flex flex-col justify-center items-center text-center container mx-auto px-6 md:px-14">
+          <div className="flex flex-col items-center text-center w-full max-w-5xl">
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="font-heading font-bold leading-none tracking-tight text-white whitespace-nowrap"
-              style={{ fontSize: "clamp(2.8rem, 7vw, 6.5rem)" }}
+              className="font-heading font-bold leading-none tracking-tight whitespace-nowrap"
+              style={{ fontSize: "clamp(2.8rem, 7vw, 6.5rem)", color: "#E07633" }}
             >
               Kolpokowsol
             </motion.h1>
@@ -85,20 +84,17 @@ export default function KolpokowsolPage() {
       {/* ── 01. OVERVIEW SECTION ─────────────────────────────────── */}
       <section id="overview" className="py-24 md:py-36 border-b border-border scroll-mt-24">
         <div className="container mx-auto px-6 md:px-14">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
-            <div className="md:col-span-2 flex flex-col gap-3 pt-1">
-              <span className="font-mono text-[10px] text-muted-foreground tracking-widest">01</span>
-              <span className="w-[1px] h-12 bg-border" />
-              <span className="text-[10px] uppercase tracking-widest text-muted-foreground hidden md:block">Overview</span>
-            </div>
+          <SectionHeader index="01" title="Overview" />
+
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
             <div className="md:col-span-5">
               <ScrollReveal>
-                <h2 className="font-heading text-2xl md:text-4xl font-light leading-snug tracking-tight">
+                <h3 className="font-heading text-2xl md:text-4xl font-light leading-snug tracking-tight text-muted-foreground">
                   Design that <span className="text-foreground font-medium">defines</span> how you feel in a space.
-                </h2>
+                </h3>
               </ScrollReveal>
             </div>
-            <div className="md:col-span-5 border-l border-border pl-8 text-muted-foreground text-sm font-light leading-relaxed flex flex-col gap-5">
+            <div className="md:col-span-7 md:border-l md:border-border md:pl-10 lg:pl-12 text-muted-foreground text-sm md:text-[15px] font-light leading-relaxed flex flex-col gap-5">
               <ScrollReveal delay={0.2}>
                 <p>{companyInfo?.name || "Kolpokowsol"} is the {companyInfo?.description?.toLowerCase() || "consultancy & construction"} studio of the Omar &amp; Partners ecosystem. We specialize in high-end residential, hospitality, and corporate projects where atmosphere is everything.</p>
               </ScrollReveal>
@@ -118,15 +114,12 @@ export default function KolpokowsolPage() {
         <div className="container mx-auto px-6 md:px-14">
           <SectionHeader index="02" title="Core Capabilities" subtitle="End-to-end architectural and engineering disciplines from planning to post-construction." />
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-12">
-            <div className="hidden md:block md:col-span-2" />
-            <div className="md:col-span-10">
-              <ScrollReveal delay={0.1}>
-                <p className="text-muted-foreground text-sm md:text-base font-light leading-relaxed max-w-4xl">
-                  {coreCapabilitiesIntro}
-                </p>
-              </ScrollReveal>
-            </div>
+          <div className="mb-12">
+            <ScrollReveal delay={0.1}>
+              <p className="text-muted-foreground text-sm md:text-base font-light leading-relaxed max-w-4xl">
+                {coreCapabilitiesIntro}
+              </p>
+            </ScrollReveal>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

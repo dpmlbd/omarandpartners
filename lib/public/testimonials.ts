@@ -10,9 +10,7 @@ export interface PublicTestimonialView {
   location: string;
 }
 
-export async function fetchPublicTestimonials(
-  fallbackList: PublicTestimonialView[]
-): Promise<PublicTestimonialView[]> {
+export async function fetchPublicTestimonials(): Promise<PublicTestimonialView[]> {
   try {
     const supabase = await createClient();
     const { data: dbTestimonials } = await supabase
@@ -32,8 +30,8 @@ export async function fetchPublicTestimonials(
       }));
     }
   } catch (err) {
-    console.warn("Database testimonials query skipped/errored, using fallback:", err);
+    console.warn("Database testimonials query skipped/errored:", err);
   }
 
-  return fallbackList;
+  return [];
 }

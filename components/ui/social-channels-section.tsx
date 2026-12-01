@@ -63,28 +63,23 @@ export function SocialChannelsSection({
           subtitle={subtitle}
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-          <div className="md:col-span-2 hidden md:block" />
-          <div className="md:col-span-8">
-            <div className={`grid ${gridColsClass} gap-3 sm:gap-5 md:gap-8 w-full`}>
-              {channels.map((social, i) => {
-                const Icon = social.icon;
-                return (
-                  <ScrollReveal key={social.id || social.name} delay={i * 0.08}>
-                    <a
-                      href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={social.name}
-                      className={`aspect-square w-full border border-border bg-card/20 flex items-center justify-center text-foreground transition-all duration-500 group ${social.hoverClass}`}
-                    >
-                      <Icon className="w-8 h-8 sm:w-12 sm:h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 transition-transform duration-500 group-hover:scale-110" />
-                    </a>
-                  </ScrollReveal>
-                );
-              })}
-            </div>
-          </div>
+        <div className={`grid ${gridColsClass} gap-3 sm:gap-5 md:gap-8 w-full`}>
+          {channels.map((social, i) => {
+            const Icon = social.icon;
+            return (
+              <ScrollReveal key={social.id || social.name} delay={i * 0.08}>
+                <a
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.name}
+                  className={`aspect-square w-full border border-border bg-card/20 flex items-center justify-center text-foreground transition-all duration-500 group ${social.hoverClass}`}
+                >
+                  <Icon className="w-8 h-8 sm:w-12 sm:h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 transition-transform duration-500 group-hover:scale-110" />
+                </a>
+              </ScrollReveal>
+            );
+          })}
         </div>
       </div>
     </section>

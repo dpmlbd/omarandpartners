@@ -15,7 +15,6 @@ import { siteConfig } from "@/config/site";
 import {
   heroSlides,
   whyItems,
-  fallbackTestimonials,
 } from "@/static-data/landing";
 
 export const dynamic = "force-dynamic";
@@ -26,7 +25,7 @@ const comp3 = siteConfig.companies[3];
 
 export default async function HomePage() {
   const [testimonials, insights, projects] = await Promise.all([
-    fetchPublicTestimonials(fallbackTestimonials),
+    fetchPublicTestimonials(),
     fetchPublicInsights(3),
     fetchLandingProjects(4),
   ]);
@@ -153,30 +152,13 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <TestimonialsSection testimonials={testimonials} />
+      {testimonials.length > 0 && <TestimonialsSection testimonials={testimonials} />}
 
-      <section className="py-24 md:py-36 border-b border-border">
-        <div className="container mx-auto px-6 md:px-14">
-          <SectionHeader index="06" title="Latest Articles" subtitle="Spatial monographs, architectural analyses, and material essays." />
+      {insights.length > 0 && (
+        <section className="py-24 md:py-36 border-b border-border">
+          <div className="container mx-auto px-6 md:px-14">
+            <SectionHeader index="06" title="Latest Articles" subtitle="Spatial monographs, architectural analyses, and material essays." />
 
-          {insights.length === 0 ? (
-            <ScrollReveal>
-              <div className="border border-border bg-card/20 p-12 md:p-16 flex flex-col items-center justify-center text-center">
-                <div className="w-12 h-12 rounded-full border border-border bg-secondary/50 flex items-center justify-center text-muted-foreground mb-4">
-                  <RiTimeLine size={20} className="text-primary" />
-                </div>
-                <span className="font-mono text-[10px] tracking-widest uppercase text-primary mb-2">
-                  Editorial &amp; Research
-                </span>
-                <h3 className="font-heading text-2xl md:text-3xl font-medium tracking-tight mb-2">
-                  Stay Tuned
-                </h3>
-                <p className="text-muted-foreground text-xs md:text-sm font-light max-w-md leading-relaxed">
-                  Our latest architectural essays and research monographs will be published here soon.
-                </p>
-              </div>
-            </ScrollReveal>
-          ) : (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-px border border-border">
               {insights.map((item, i) => (
                 <ScrollReveal key={item.id || i} delay={i * 0.15}>
@@ -191,9 +173,9 @@ export default async function HomePage() {
                 </ScrollReveal>
               ))}
             </div>
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
 
       <CTASection
         index="07"

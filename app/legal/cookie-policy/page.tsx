@@ -11,8 +11,8 @@ export default function CookiePolicyPage() {
   return (
     <div className="flex flex-col w-full">
       {/* Hero */}
-      <section className="bg-foreground text-background px-8 md:px-14 pt-32 pb-16 border-b border-border">
-        <div className="container mx-auto">
+      <section className="bg-foreground text-background pt-32 pb-16 border-b border-border">
+        <div className="container mx-auto px-6 md:px-14">
           <div className="flex items-center gap-3 mb-6">
             <span className="w-6 h-[1px] bg-primary" />
             <span className="text-[10px] uppercase tracking-[0.3em] text-background/40">Legal</span>

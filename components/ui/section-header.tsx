@@ -26,24 +26,26 @@ export function SectionHeader({
       <ScrollReveal>
         <div
           className={cn(
-            "grid grid-cols-1 md:grid-cols-12 gap-8 items-end mb-16",
+            "flex flex-col md:flex-row md:items-end justify-between gap-6 md:gap-8 mb-16",
             className
           )}
         >
-          <div className="md:col-span-2 flex flex-row md:flex-col items-center md:items-start gap-3">
-            <span className="font-mono text-[10px] text-muted-foreground tracking-widest">{index}</span>
-            <span className="w-12 h-[1px] md:w-[1px] md:h-12 bg-border" />
-          </div>
-          <div className="md:col-span-8">
-            <h2 className="font-heading text-3xl md:text-5xl font-semibold tracking-tighter uppercase">
-              {title}
-            </h2>
-            {subtitle && (
-              <p className="mt-3 text-muted-foreground text-sm max-w-lg">{subtitle}</p>
-            )}
+          <div className="flex flex-col md:flex-row md:items-end gap-4">
+            <div className="flex flex-row md:flex-col items-center md:items-start gap-3 shrink-0">
+              <span className="font-mono text-[10px] text-muted-foreground tracking-widest">{index}</span>
+              <span className="w-12 h-[1px] md:w-[1px] md:h-12 bg-border" />
+            </div>
+            <div>
+              <h2 className="font-heading text-3xl md:text-5xl font-semibold tracking-tighter uppercase">
+                {title}
+              </h2>
+              {subtitle && (
+                <p className="mt-3 text-muted-foreground text-sm max-w-lg">{subtitle}</p>
+              )}
+            </div>
           </div>
           {children && (
-            <div className="md:col-span-2 hidden md:flex justify-end">
+            <div className="hidden md:flex justify-end shrink-0">
               {children}
             </div>
           )}

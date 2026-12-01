@@ -13,7 +13,7 @@ const DEFAULT_LEADERS: Leader[] = [
   {
     name: "Ar. Abdullah Al Omar",
     role: "Principal Architect & CEO",
-    bio: "Principal Architect & CEO with specialized credentials: B.Arch (SUST), PM (EDCP)-Japan, MSGED (UIU).",
+    bio: "Principal Architect & CEO with specialized credentials: B.Arch (SUST), PM (EDCP)-Japan, MSGED (JU).",
     image: "/images/leadership/ceo.jpeg",
     tag: "01",
   },

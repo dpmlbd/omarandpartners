@@ -90,14 +90,14 @@ export function ProjectDetailView({ project, companySlug }: ProjectDetailViewPro
       {/* ── 01. ABOUT SECTION ────────────────────────────────────────────── */}
       <section id="about" className="py-24 md:py-36 border-b border-border scroll-mt-24">
         <div className="container mx-auto px-6 md:px-14">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
-            <div className="md:col-span-2 flex flex-row md:flex-col items-center md:items-start gap-3 pt-1">
+          <div className="flex flex-col md:flex-row items-start gap-4">
+            <div className="flex flex-row md:flex-col items-center md:items-start gap-3 pt-1 shrink-0">
               <span className="font-mono text-[10px] text-muted-foreground tracking-widest">
                 01
               </span>
               <span className="w-12 h-[1px] md:w-[1px] md:h-12 bg-border" />
             </div>
-            <div className="md:col-span-10">
+            <div className="flex-1 min-w-0">
               <ScrollReveal>
                 {/* Heading is strictly "ABOUT" with nothing beside it */}
                 <h2 className="font-heading text-3xl md:text-5xl font-semibold tracking-tighter uppercase mb-8">
@@ -115,14 +115,14 @@ export function ProjectDetailView({ project, companySlug }: ProjectDetailViewPro
       {/* ── 02. PROJECT DATA & SPECIFICATIONS ────────────────────────────── */}
       <section id="specifications" className="py-24 md:py-36 border-b border-border bg-secondary/5 scroll-mt-24">
         <div className="container mx-auto px-6 md:px-14">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-end mb-12">
-            <div className="md:col-span-2 flex flex-row md:flex-col items-center md:items-start gap-3">
+          <div className="flex flex-col md:flex-row md:items-end gap-4 mb-12">
+            <div className="flex flex-row md:flex-col items-center md:items-start gap-3 shrink-0">
               <span className="font-mono text-[10px] text-muted-foreground tracking-widest">
                 02
               </span>
               <span className="w-12 h-[1px] md:w-[1px] md:h-12 bg-border" />
             </div>
-            <div className="md:col-span-10">
+            <div>
               <ScrollReveal>
                 <h2 className="font-heading text-3xl md:text-5xl font-semibold tracking-tighter uppercase">
                   Project Overview
@@ -156,14 +156,14 @@ export function ProjectDetailView({ project, companySlug }: ProjectDetailViewPro
       {galleryItems.length > 0 && (
         <section id="gallery" className="py-24 md:py-36 border-b border-border bg-secondary/10 scroll-mt-24">
           <div className="container mx-auto px-6 md:px-14">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-end mb-12">
-              <div className="md:col-span-2 flex flex-row md:flex-col items-center md:items-start gap-3">
+            <div className="flex flex-col md:flex-row md:items-end gap-4 mb-12">
+              <div className="flex flex-row md:flex-col items-center md:items-start gap-3 shrink-0">
                 <span className="font-mono text-[10px] text-muted-foreground tracking-widest">
                   03
                 </span>
                 <span className="w-12 h-[1px] md:w-[1px] md:h-12 bg-border" />
               </div>
-              <div className="md:col-span-10">
+              <div>
                 <ScrollReveal>
                   <h2 className="font-heading text-3xl md:text-5xl font-semibold tracking-tighter uppercase">
                     Gallery

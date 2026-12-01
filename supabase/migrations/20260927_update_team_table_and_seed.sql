@@ -21,7 +21,7 @@ DELETE FROM public.team;
 -- 4. Seed all 26 extracted team members from the official team roster
 INSERT INTO public.team (name, designation, team_type, study) VALUES
   -- Team Lead
-  ('Ar. Abdullah Al Omar MIAB', 'Principal Architect & CEO', 'Team Lead', 'B.Arch (SUST), PM (EDCP)-Japan, MSGED (UIU)'),
+  ('Ar. Abdullah Al Omar MIAB', 'Principal Architect & CEO', 'Team Lead', 'B.Arch (SUST), PM (EDCP)-Japan, MSGED (JU)'),
   ('Engr. Md. Mohiuddin Ovi MIEB', 'COO', 'Team Lead', 'B.Sc-Civil (CUET), PGD-PM (Edu Pro, UK)'),
   ('Ar. Avijit Saha MIAB', 'Head of Design Studio', 'Team Lead', 'B.Arch (KU)'),
 

@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import { motion } from "motion/react";
-import { RiMailLine } from "@remixicon/react";
+import { RiArrowRightLine } from "@remixicon/react";
 import { getSocialChannels } from "@/static-data/social-media";
 import { siteConfig } from "@/config/site";
 
@@ -10,14 +9,6 @@ const inexChannels = getSocialChannels("inex");
 const compInex = siteConfig.companies.find((c) => c.name === "INEX");
 
 export function InexComingSoonView() {
-  const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (email.trim()) setSubmitted(true);
-  };
-
   const letters = "INEX".split("");
 
   return (
@@ -112,85 +103,78 @@ export function InexComingSoonView() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 1.8 }}
-          className="text-white/30 text-sm font-light leading-relaxed max-w-md mb-14"
+          className="text-white/30 text-sm font-light leading-relaxed max-w-md mb-12"
         >
           We&apos;re crafting something exceptional. INEX will redefine how premium
           materials are sourced, curated, and delivered across the globe.
         </motion.p>
 
-        {/* Notify Me form */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 2 }}
-          className="w-full max-w-sm"
-        >
-          {!submitted ? (
-            <form onSubmit={handleSubmit} className="flex gap-0">
-              <div className="relative flex-1">
-                <RiMailLine
-                  size={15}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-white/25"
-                />
-                <input
-                  type="email"
-                  placeholder="your@email.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  className="w-full bg-white/5 border border-white/10 text-white text-sm pl-10 pr-4 py-3.5 placeholder:text-white/20 focus:outline-none focus:border-[#059669]/50 transition-colors"
-                />
-              </div>
-              <button
-                type="submit"
-                className="bg-[#059669] text-white px-6 py-3.5 text-[11px] uppercase tracking-[0.2em] font-medium hover:bg-[#059669]/80 transition-colors shrink-0"
-              >
-                Notify Me
-              </button>
-            </form>
-          ) : (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="border border-[#059669]/30 bg-[#059669]/5 py-4 px-6 text-sm text-[#059669] tracking-wide"
-            >
-              We&apos;ll keep you updated.
-            </motion.div>
-          )}
-        </motion.div>
-
         {/* Social Media Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 2.2 }}
-          className="mt-14 w-full max-w-xs sm:max-w-sm flex flex-col items-center"
-        >
-          <div className="flex items-center gap-3 mb-6">
-            <span className="w-6 h-[1px] bg-white/10" />
-            <span className="text-[10px] uppercase tracking-[0.3em] text-white/40 font-medium">
-              Social Media
-            </span>
-            <span className="w-6 h-[1px] bg-white/10" />
-          </div>
-          <div className={`grid ${inexChannels.length === 4 ? "grid-cols-2 sm:grid-cols-4" : inexChannels.length === 2 ? "grid-cols-2" : "grid-cols-3"} gap-3 sm:gap-4 w-full`}>
-            {inexChannels.map((social) => {
-              const Icon = social.icon;
-              return (
-                <a
-                  key={social.id || social.name}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.name}
-                  className={`aspect-square w-full border border-white/10 bg-white/5 flex items-center justify-center text-white/70 transition-all duration-500 group ${social.hoverClass}`}
-                >
-                  <Icon className="w-6 h-6 sm:w-8 sm:h-8 transition-transform duration-500 group-hover:scale-110" />
-                </a>
-              );
-            })}
-          </div>
-        </motion.div>
+        {inexChannels.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 2 }}
+            className="w-full max-w-xs sm:max-w-sm flex flex-col items-center"
+          >
+            <div className="flex items-center gap-3 mb-5">
+              <span className="w-6 h-[1px] bg-white/10" />
+              <span className="text-[10px] uppercase tracking-[0.3em] text-white/40 font-medium">
+                Social Media
+              </span>
+              <span className="w-6 h-[1px] bg-white/10" />
+            </div>
+
+            {inexChannels.length === 1 ? (
+              (() => {
+                const social = inexChannels[0];
+                const Icon = social.icon;
+                return (
+                  <a
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.name}
+                    className={`inline-flex items-center justify-center gap-3.5 px-8 py-4 border border-white/10 bg-white/5 text-white/75 text-xs uppercase tracking-[0.25em] font-medium transition-all duration-500 group ${social.hoverClass}`}
+                  >
+                    <Icon className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" />
+                    <span>{social.name}</span>
+                    <RiArrowRightLine
+                      size={14}
+                      className="opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300"
+                    />
+                  </a>
+                );
+              })()
+            ) : (
+              <div
+                className={`grid ${
+                  inexChannels.length === 4
+                    ? "grid-cols-2 sm:grid-cols-4"
+                    : inexChannels.length === 2
+                    ? "grid-cols-2"
+                    : "grid-cols-3"
+                } gap-3 sm:gap-4 w-full`}
+              >
+                {inexChannels.map((social) => {
+                  const Icon = social.icon;
+                  return (
+                    <a
+                      key={social.id || social.name}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={social.name}
+                      className={`aspect-square w-full border border-white/10 bg-white/5 flex items-center justify-center text-white/70 transition-all duration-500 group ${social.hoverClass}`}
+                    >
+                      <Icon className="w-6 h-6 sm:w-8 sm:h-8 transition-transform duration-500 group-hover:scale-110" />
+                    </a>
+                  );
+                })}
+              </div>
+            )}
+          </motion.div>
+        )}
       </div>
     </div>
   );

@@ -77,7 +77,7 @@ export function AboutView() {
         <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-6">
 
           {/* Main heading */}
-          <div className="overflow-hidden py-1 px-3">
+          <div className="overflow-hidden py-2 px-4">
             <motion.h1
               initial={{ y: 60, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
@@ -89,8 +89,8 @@ export function AboutView() {
               <Highlighter
                 action="highlight"
                 color="rgba(16, 185, 129, 0.35)"
-                delay={700}
-                padding={[2, 6]}
+                delay={850}
+                padding={[2, 8]}
               >
                 Inspiring Lives
               </Highlighter>
@@ -123,20 +123,21 @@ export function AboutView() {
       <section id="overview" className="py-24 md:py-36 border-b border-border scroll-mt-24">
         <div className="container mx-auto px-6 md:px-14">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
-            <div className="md:col-span-2 flex flex-col gap-3 pt-1">
-              <span className="font-mono text-[10px] text-muted-foreground tracking-widest">01</span>
-              <span className="w-[1px] h-12 bg-border" />
-              <span className="text-[10px] uppercase tracking-widest text-muted-foreground hidden md:block">Overview</span>
-            </div>
-            <div className="md:col-span-4">
-              <ScrollReveal>
-                <h2 className="font-heading text-3xl md:text-4xl font-semibold tracking-tighter uppercase mb-6">
-                  Company<br />Overview
-                </h2>
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  {compHolding?.name || "Omar & Partners"} (ONP) is a multi-disciplinary {compHolding?.description?.toLowerCase() || "holding company"}. Founded in 2015, we have grown into a powerhouse ecosystem of specialized subsidiaries.
-                </p>
-              </ScrollReveal>
+            <div className="md:col-span-6 flex flex-col md:flex-row items-start gap-4">
+              <div className="flex flex-row md:flex-col items-center md:items-start gap-3 pt-1 shrink-0">
+                <span className="font-mono text-[10px] text-muted-foreground tracking-widest">01</span>
+                <span className="w-12 h-[1px] md:w-[1px] md:h-12 bg-border" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <ScrollReveal>
+                  <h2 className="font-heading text-3xl md:text-4xl font-semibold tracking-tighter uppercase mb-6">
+                    Company<br />Overview
+                  </h2>
+                  <p className="text-muted-foreground text-sm leading-relaxed">
+                    {compHolding?.name || "Omar & Partners"} (ONP) is a multi-disciplinary {compHolding?.description?.toLowerCase() || "holding company"}. Founded in 2015, we have grown into a powerhouse ecosystem of specialized subsidiaries.
+                  </p>
+                </ScrollReveal>
+              </div>
             </div>
             <div className="md:col-span-6 border-l border-border pl-8 md:pl-12 flex flex-col gap-8">
               <ScrollReveal delay={0.2}>
@@ -471,7 +472,7 @@ export function AboutView() {
         <div className="container mx-auto px-6 md:px-14">
           <SectionHeader index="05" title="Timeline" subtitle="A journey spanning over a decade of building, growing, and transforming." />
 
-          <div className="relative ml-2 md:ml-[calc(16.66%+2rem)]">
+          <div className="relative ml-2 md:ml-9">
             <div className="absolute left-0 top-0 bottom-0 w-[1px] bg-border" />
             <div className="flex flex-col">
               {timeline.map((item, i) => (

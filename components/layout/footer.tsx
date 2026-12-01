@@ -143,7 +143,7 @@ export function Footer() {
             <Link href="/admin/login" className="hover:text-background transition-colors opacity-60 hover:opacity-100">Admin</Link>
           </div>
           <p className="text-xs text-background/40 uppercase tracking-widest font-medium">
-            Made by <span className="text-primary font-semibold">MOHAMMED IFTEKHAR</span>
+            Made by <span className="text-primary font-semibold">COLDLABS</span>
           </p>
         </div>
       </div>

@@ -1,13 +1,12 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
-import { annotate } from "rough-notation";
-import type { RoughAnnotation, RoughAnnotationType } from "rough-notation/lib/model";
+import React from "react";
+import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 export interface HighlighterProps {
   children: React.ReactNode;
-  action?: RoughAnnotationType;
+  action?: "highlight" | "underline" | "box" | "circle" | "strike-through" | "crossed-off" | "bracket";
   color?: string;
   strokeWidth?: number;
   animationDuration?: number;
@@ -18,69 +17,72 @@ export interface HighlighterProps {
   delay?: number;
 }
 
+function resolvePadding(padding: HighlighterProps["padding"]) {
+  if (typeof padding === "number") {
+    return { top: padding, right: padding, bottom: padding, left: padding };
+  }
+  if (Array.isArray(padding) && padding.length === 2) {
+    return { top: padding[0], right: padding[1], bottom: padding[0], left: padding[1] };
+  }
+  if (Array.isArray(padding) && padding.length === 4) {
+    return { top: padding[0], right: padding[1], bottom: padding[2], left: padding[3] };
+  }
+  return { top: 2, right: 6, bottom: 2, left: 6 };
+}
+
 export function Highlighter({
   children,
   action = "highlight",
   color = "rgba(16, 185, 129, 0.35)",
   strokeWidth = 2,
   animationDuration = 700,
-  iterations = 2,
   padding = [2, 6],
-  multiline = true,
   className,
   delay = 500,
 }: HighlighterProps) {
-  const elementRef = useRef<HTMLSpanElement>(null);
-  const annotationRef = useRef<RoughAnnotation | null>(null);
-
-  useEffect(() => {
-    const el = elementRef.current;
-    if (!el) return;
-
-    let timer: NodeJS.Timeout | null = null;
-
-    const annotation = annotate(el, {
-      type: action,
-      color,
-      strokeWidth,
-      animationDuration,
-      iterations,
-      padding,
-      multiline,
-    });
-
-    annotationRef.current = annotation;
-
-    timer = setTimeout(() => {
-      annotation.show();
-    }, delay);
-
-    const handleResize = () => {
-      if (annotationRef.current) {
-        annotationRef.current.hide();
-        annotationRef.current.show();
-      }
-    };
-
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      if (timer) clearTimeout(timer);
-      window.removeEventListener("resize", handleResize);
-      try {
-        annotation.remove();
-      } catch {
-        // gracefully handle any unmount teardown
-      }
-    };
-  }, [action, color, strokeWidth, animationDuration, iterations, padding, multiline, delay]);
+  const pad = resolvePadding(padding);
+  const transition = {
+    duration: animationDuration / 1000,
+    delay: delay / 1000,
+    ease: [0.22, 1, 0.36, 1] as const,
+  };
 
   return (
-    <span
-      ref={elementRef}
-      className={cn("relative inline-block", className)}
-    >
-      {children}
+    <span className={cn("relative inline-block", className)}>
+      {action === "underline" ? (
+        <motion.span
+          aria-hidden="true"
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={transition}
+          className="pointer-events-none absolute z-0"
+          style={{
+            left: -pad.left,
+            right: -pad.right,
+            bottom: -Math.max(pad.bottom, 2),
+            height: strokeWidth,
+            backgroundColor: color,
+            originX: 0,
+          }}
+        />
+      ) : (
+        <motion.span
+          aria-hidden="true"
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={transition}
+          className="pointer-events-none absolute z-0 rounded-[2px]"
+          style={{
+            top: -pad.top,
+            right: -pad.right,
+            bottom: -pad.bottom,
+            left: -pad.left,
+            backgroundColor: color,
+            originX: 0,
+          }}
+        />
+      )}
+      <span className="relative z-10">{children}</span>
     </span>
   );
 }

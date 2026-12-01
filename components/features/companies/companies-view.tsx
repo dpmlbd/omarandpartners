@@ -1,7 +1,7 @@
 "use client";
 
+import { useState, useId } from "react";
 import { motion } from "motion/react";
-import Image from "next/image";
 import Link from "next/link";
 import { SectionHeader } from "@/components/ui/section-header";
 import { GalleryGrid } from "@/components/ui/gallery-grid";
@@ -19,84 +19,155 @@ import type { PublicCompanyGalleryItem } from "@/lib/public/projects";
 const comp1 = siteConfig.companies[1];
 const comp2 = siteConfig.companies[2];
 
+const DIVISION_ACCENTS: Record<string, string> = {
+  "/kolpoporishor": "#407CBE",
+  "/kolpokowsol": "#E07633",
+  "/inex": "#4338CA",
+};
+
+const operatingDivisions = siteConfig.companies.slice(1).map((c) => ({
+  ...c,
+  accent: DIVISION_ACCENTS[c.href] || "#49735D",
+}));
+
 export function CompaniesView({
   initialGallery = [],
 }: {
   initialGallery?: PublicCompanyGalleryItem[];
 }) {
+  const [hoveredHref, setHoveredHref] = useState<string | null>(null);
+  const svgId = useId();
+  const leftClipId = `onp-left-${svgId}`;
+  const rightClipId = `onp-right-${svgId}`;
+  const cutoutMaskId = `onp-cutout-${svgId}`;
+
+  const activeDivision = operatingDivisions.find((d) => d.href === hoveredHref);
+  const activeLogoColor = activeDivision?.accent || "#49735D";
+
   return (
     <div className="flex flex-col w-full overflow-hidden">
 
-      {/* ── SIGNATURE ARCHITECTURAL HERO SECTION (CENTERED & SIZED TO 100VH - HEADER) ── */}
-      <section className="relative w-full min-h-[calc(100dvh-5rem)] h-[calc(100dvh-5rem)] max-h-[950px] flex items-center justify-center bg-background text-foreground border-b border-border overflow-hidden px-6 md:px-14">
+      {/* ── KINETIC ARCHITECTURAL EMBLEM HERO ── */}
+      <section className="relative w-full min-h-[calc(100dvh-6rem)] flex items-center justify-center bg-background text-foreground border-b border-border overflow-hidden px-6 md:px-14 py-12 md:py-16">
+        <div className="w-full max-w-3xl mx-auto flex flex-col items-center text-center">
 
-        <div className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center text-center py-8 sm:py-12">
+          {/* 1. Logo on top */}
+          <div className="relative w-32 h-32 sm:w-40 sm:h-40 md:w-44 md:h-44 mb-8 sm:mb-10 flex items-center justify-center">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 1966 1860"
+              className="w-full h-full overflow-visible"
+              role="img"
+              aria-label="Omar & Partners Architectural Emblem"
+            >
+              <defs>
+                <clipPath id={leftClipId}>
+                  <rect x="0" y="0" width="935" height="1860" />
+                </clipPath>
+                <clipPath id={rightClipId}>
+                  <rect x="1030" y="0" width="936" height="1860" />
+                </clipPath>
+                <mask
+                  id={cutoutMaskId}
+                  maskUnits="userSpaceOnUse"
+                  x="0"
+                  y="0"
+                  width="1966"
+                  height="1860"
+                >
+                  <rect x="0" y="0" width="1966" height="1860" fill="#FFFFFF" />
+                  <path d="M1123 932 H1953 A970 920 0 0 1 1123 1840 Z" fill="#000000" />
+                </mask>
+              </defs>
 
-          {/* Clear Company Logo */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-6 sm:mb-8"
-          >
-            <div className="relative w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44 flex items-center justify-center">
-              <Image
-                src="/onp.svg"
-                alt="Omar & Partners Logo"
-                fill
-                priority
-                unoptimized
-                sizes="(max-width: 768px) 140px, 176px"
-                className="object-contain"
-              />
-            </div>
-          </motion.div>
+              <motion.g
+                initial={{ x: -20, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <ellipse
+                  cx="983"
+                  cy="930"
+                  rx="983"
+                  ry="930"
+                  fill="#49735D"
+                  clipPath={`url(#${leftClipId})`}
+                />
+              </motion.g>
 
-          {/* Metadata Eyebrow Badge (Centered) */}
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="flex items-center justify-center gap-3 mb-4 sm:mb-5"
-          >
-            <span className="w-6 sm:w-8 h-[1px] bg-primary" />
-            <span className="font-mono text-[10px] uppercase tracking-[0.35em] text-primary font-medium">
-              Holding Ecosystem // Operating Entities
-            </span>
-            <span className="w-6 sm:w-8 h-[1px] bg-primary" />
-          </motion.div>
+              <motion.g
+                initial={{ x: 20, opacity: 0 }}
+                animate={{ x: hoveredHref ? 14 : 0, opacity: 1 }}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                clipPath={`url(#${rightClipId})`}
+              >
+                <ellipse
+                  cx="983"
+                  cy="930"
+                  rx="983"
+                  ry="930"
+                  mask={`url(#${cutoutMaskId})`}
+                  style={{
+                    fill: activeLogoColor,
+                    transition: "fill 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
+                  }}
+                />
+              </motion.g>
+            </svg>
+          </div>
 
-          {/* Dramatic Centered Title */}
-          <motion.div
+          {/* 2. Text */}
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="font-heading font-bold leading-[0.9] tracking-tighter uppercase text-primary"
+            style={{ fontSize: "clamp(2.2rem, 6vw, 5.25rem)" }}
           >
-            <h1
-              className="font-heading font-semibold leading-[0.92] tracking-tighter uppercase text-foreground text-center"
-              style={{ fontSize: "clamp(2.6rem, 5.8vw, 5.5rem)" }}
-            >
-              Our <span className="text-primary">Companies</span>
-            </h1>
-          </motion.div>
+            Omar &amp; Partners
+          </motion.h1>
 
-          {/* Accent Divider */}
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 0.7, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="w-16 h-[1px] bg-primary/80 my-4 sm:my-5"
-          />
-
-          {/* Centered Subtitle */}
           <motion.p
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-5 text-muted-foreground text-sm sm:text-base md:text-lg font-light leading-relaxed max-w-xl"
+          >
+            Autonomous yet deeply synchronized operating entities unified under one holding vision — bridging master architecture, engineering, and bespoke interiors.
+          </motion.p>
+
+          {/* 3. Dot-separated interactive buttons (hover shifts logo color) */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="text-muted-foreground text-sm sm:text-base md:text-lg font-light leading-relaxed max-w-2xl text-center px-4"
+            onMouseLeave={() => setHoveredHref(null)}
+            className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-x-4 gap-y-2"
           >
-            Autonomous yet deeply synchronized operating entities unified under one holding vision — bridging master architecture, engineering, and bespoke interiors into a seamless closed-loop execution model.
-          </motion.p>
+            {operatingDivisions.map((division, idx) => {
+              const isHovered = hoveredHref === division.href;
+              return (
+                <span key={division.href} className="inline-flex items-center gap-4">
+                  {idx > 0 && (
+                    <span
+                      aria-hidden="true"
+                      className="w-1.5 h-1.5 rounded-full bg-border"
+                    />
+                  )}
+                  <button
+                    type="button"
+                    onMouseEnter={() => setHoveredHref(division.href)}
+                    onFocus={() => setHoveredHref(division.href)}
+                    onBlur={() => setHoveredHref(null)}
+                    style={isHovered ? { color: division.accent } : undefined}
+                    className="font-mono text-xs sm:text-[13px] uppercase tracking-[0.22em] text-muted-foreground transition-colors duration-300 cursor-default py-1"
+                  >
+                    {division.name}
+                  </button>
+                </span>
+              );
+            })}
+          </motion.div>
 
         </div>
       </section>

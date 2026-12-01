@@ -52,35 +52,3 @@ export const whyItems: WhyItem[] = [
     image: "/images/kp_hero.jpg",
   },
 ];
-
-export interface FallbackTestimonial {
-  name: string;
-  role: string;
-  image: string;
-  quote: string;
-  location: string;
-}
-
-export const fallbackTestimonials: FallbackTestimonial[] = [
-  {
-    name: "Elena Vasquez",
-    role: "CEO, Horizon Developments",
-    image: "/images/hero_architecture.png",
-    quote: "Omar & Partners delivered a landmark tower that redefined our skyline. Their integrated approach — from concept to material selection — was flawless.",
-    location: "Dubai, UAE",
-  },
-  {
-    name: "Marcus Chen",
-    role: "Director, Apex Hospitality",
-    image: "/images/interior.png",
-    quote: "The interior curation by Kolpokowsol transformed our boutique hotel into an immersive experience. Guests consistently praise the spatial narrative.",
-    location: "London, UK",
-  },
-  {
-    name: "Sophia Al-Rashid",
-    role: "Founder, Verde Living",
-    image: "/images/materials.png",
-    quote: "INEX sourced rare marble and engineered timber for our residential project with extraordinary precision. Their network is unmatched.",
-    location: "New York, USA",
-  },
-];

@@ -101,8 +101,6 @@ export const socialMediaData: Record<string, CompanySocialLinks> = {
   // INEX (Building Materials)
   inex: {
     facebook: "https://facebook.com",
-    instagram: "https://instagram.com",
-    linkedin: "https://linkedin.com",
   },
 
   // OMAR & PARTNERS (Holding Company)

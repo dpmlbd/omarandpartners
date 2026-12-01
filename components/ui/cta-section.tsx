@@ -36,28 +36,30 @@ export function CTASection({
       )}
     >
       <div className="container mx-auto px-6 md:px-14">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-          {index && (
-            <div className="md:col-span-2 flex flex-row md:flex-col items-center md:items-start gap-3">
-              <span className={cn("font-mono text-[10px] tracking-widest", dark ? "text-background/30" : "text-muted-foreground")}>
-                {index}
-              </span>
-              <span className={cn("w-12 h-[1px] md:w-[1px] md:h-12", dark ? "bg-background/10" : "bg-border")} />
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
+          <div className="flex flex-col md:flex-row md:items-center gap-4 flex-1">
+            {index && (
+              <div className="flex flex-row md:flex-col items-center md:items-start gap-3 shrink-0">
+                <span className={cn("font-mono text-[10px] tracking-widest", dark ? "text-background/30" : "text-muted-foreground")}>
+                  {index}
+                </span>
+                <span className={cn("w-12 h-[1px] md:w-[1px] md:h-12", dark ? "bg-background/10" : "bg-border")} />
+              </div>
+            )}
+            <div>
+              <ScrollReveal>
+                <h2 className="font-heading text-3xl md:text-5xl lg:text-6xl font-semibold tracking-tighter uppercase mb-4 max-w-3xl">
+                  {title}
+                </h2>
+                {subtitle && (
+                  <p className={cn("text-sm md:text-base font-light leading-relaxed max-w-xl", dark ? "text-background/50" : "text-muted-foreground")}>
+                    {subtitle}
+                  </p>
+                )}
+              </ScrollReveal>
             </div>
-          )}
-          <div className={cn(index ? "md:col-span-7" : "md:col-span-8")}>
-            <ScrollReveal>
-              <h2 className="font-heading text-3xl md:text-5xl lg:text-6xl font-semibold tracking-tighter uppercase mb-4">
-                {title}
-              </h2>
-              {subtitle && (
-                <p className={cn("text-sm md:text-base font-light leading-relaxed max-w-xl", dark ? "text-background/50" : "text-muted-foreground")}>
-                  {subtitle}
-                </p>
-              )}
-            </ScrollReveal>
           </div>
-          <div className={cn(index ? "md:col-span-3" : "md:col-span-4 flex justify-start md:justify-end")}>
+          <div className="flex justify-start md:justify-end shrink-0">
             <ScrollReveal delay={0.2}>
               <Link
                 href={href}

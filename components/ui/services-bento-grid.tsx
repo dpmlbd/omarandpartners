@@ -49,14 +49,14 @@ export function ServicesBentoGrid({ services }: ServicesBentoGridProps) {
             {service.type === "feature" && (
               <>
                 <div>
-                  <span className={`text-[10px] uppercase font-mono tracking-widest font-semibold ${service.dark ? "text-primary" : "text-primary"}`}>
+                  <span className={`text-xs uppercase font-mono tracking-widest font-semibold ${service.dark ? "text-primary" : "text-primary"}`}>
                     Capability
                   </span>
-                  <h3 className={`font-heading text-base md:text-lg font-semibold uppercase tracking-tight mt-1.5 ${service.dark ? "text-background" : "text-foreground"}`}>
+                  <h3 className={`font-heading text-lg md:text-xl font-semibold uppercase tracking-tight mt-1.5 ${service.dark ? "text-background" : "text-foreground"}`}>
                     {service.title}
                   </h3>
                 </div>
-                <p className={`text-xs font-light leading-relaxed mt-2 ${service.dark ? "text-background/80" : "text-muted-foreground"}`}>
+                <p className={`text-sm font-light leading-relaxed mt-2 text-justify ${service.dark ? "text-background/85" : "text-muted-foreground"}`}>
                   {service.description}
                 </p>
               </>

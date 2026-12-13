@@ -262,14 +262,14 @@ export function CompaniesView({
                       {model.title}
                     </h3>
 
-                    <span className={`font-mono text-[9px] uppercase tracking-widest px-2.5 py-1 border inline-block w-fit mt-1 ${model.highlight
+                    <span className={`font-mono text-xs uppercase tracking-widest px-2.5 py-1 border inline-block w-fit mt-1 ${model.highlight
                         ? "border-primary/40 bg-primary/10 text-primary"
                         : "border-border bg-secondary/30 text-muted-foreground"
                       }`}>
                       {model.scope}
                     </span>
 
-                    <p className={`text-xs font-light leading-relaxed mt-2 ${model.highlight ? "text-background/70" : "text-muted-foreground"}`}>
+                    <p className={`text-sm font-light leading-relaxed mt-2 text-justify ${model.highlight ? "text-background/85" : "text-muted-foreground"}`}>
                       {model.summary}
                     </p>
                   </div>
@@ -278,10 +278,10 @@ export function CompaniesView({
                   <div className="lg:col-span-5 flex flex-col gap-3 py-1 border-t lg:border-t-0 lg:border-l border-border/40 lg:pl-8">
                     {model.parameters.map((param, pIdx) => (
                       <div key={pIdx} className="flex flex-col gap-0.5">
-                        <span className={`font-mono text-[9px] uppercase tracking-widest ${model.highlight ? "text-primary" : "text-muted-foreground"}`}>
+                        <span className={`font-mono text-xs uppercase tracking-widest ${model.highlight ? "text-primary" : "text-muted-foreground"}`}>
                           [{param.label}]
                         </span>
-                        <span className={`text-xs font-light leading-snug ${model.highlight ? "text-background/90" : "text-foreground/90"}`}>
+                        <span className={`text-sm font-light leading-snug ${model.highlight ? "text-background/90" : "text-foreground/90"}`}>
                           {param.value}
                         </span>
                       </div>

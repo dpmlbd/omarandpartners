@@ -94,7 +94,7 @@ export default function KolpoporishorPage() {
                 </h3>
               </ScrollReveal>
             </div>
-            <div className="md:col-span-7 md:border-l md:border-border md:pl-10 lg:pl-12 text-muted-foreground text-sm md:text-[15px] font-light leading-relaxed flex flex-col gap-5">
+            <div className="md:col-span-7 md:border-l md:border-border md:pl-10 lg:pl-12 text-muted-foreground text-base font-light leading-relaxed flex flex-col gap-5 text-justify">
               <ScrollReveal delay={0.2}>
                 <p>{companyInfo?.name || "Kolpoporishor"} is the {companyInfo?.description?.toLowerCase() || "consultancy"} arm of the Omar &amp; Partners ecosystem. We craft solutions that harmonize with their environment while pushing the boundaries of spatial experience.</p>
               </ScrollReveal>
@@ -116,7 +116,7 @@ export default function KolpoporishorPage() {
 
           <div className="mb-12">
             <ScrollReveal delay={0.1}>
-              <p className="text-muted-foreground text-sm md:text-base font-light leading-relaxed max-w-4xl">
+              <p className="text-muted-foreground text-base md:text-lg font-light leading-relaxed text-justify">
                 {coreCapabilitiesIntro}
               </p>
             </ScrollReveal>
@@ -126,9 +126,9 @@ export default function KolpoporishorPage() {
             {capabilities.map((cap, i) => (
               <ScrollReveal key={cap.id} delay={i * 0.08} className="h-full">
                 <div className="flex flex-col gap-4 p-6 md:p-8 bg-background border border-border hover:border-primary/40 hover:bg-secondary/20 transition-all duration-300 h-full">
-                  <span className="text-[10px] uppercase tracking-widest text-primary font-semibold">{cap.id}</span>
+                  <span className="text-xs uppercase tracking-widest text-primary font-semibold">{cap.id}</span>
                   <h3 className="font-heading text-lg font-medium uppercase tracking-tight">{cap.title}</h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed">{cap.desc}</p>
+                  <p className="text-muted-foreground text-base leading-relaxed text-justify">{cap.desc}</p>
                 </div>
               </ScrollReveal>
             ))}

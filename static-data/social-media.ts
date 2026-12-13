@@ -3,25 +3,23 @@ import {
   RiFacebookLine,
   RiInstagramLine,
   RiLinkedinLine,
-  RiYoutubeLine,
 } from "@remixicon/react";
 
 /**
  * Strict list of supported social media platforms.
- * Only Facebook, Linkedin, Youtube, and Instagram are allowed.
+ * Only Facebook, LinkedIn, and Instagram are allowed.
  */
-export type AllowedSocialPlatform = "facebook" | "linkedin" | "youtube" | "instagram";
+export type AllowedSocialPlatform = "facebook" | "linkedin" | "instagram";
 
 export interface CompanySocialLinks {
   facebook?: string;
   linkedin?: string;
-  youtube?: string;
   instagram?: string;
 }
 
 export interface SocialChannelItem {
   id: AllowedSocialPlatform;
-  name: "Facebook" | "LinkedIn" | "YouTube" | "Instagram";
+  name: "Facebook" | "LinkedIn" | "Instagram";
   url: string;
   icon: React.ComponentType<{ className?: string }>;
   hoverClass: string;
@@ -29,12 +27,12 @@ export interface SocialChannelItem {
 
 /**
  * Platform configuration specifying display names, icons, and brand hover styling.
- * Only Facebook, Linkedin, Youtube, and Instagram are allowed.
+ * Only Facebook, LinkedIn, and Instagram are allowed.
  */
 export const PLATFORM_CONFIG: Record<
   AllowedSocialPlatform,
   {
-    name: "Facebook" | "LinkedIn" | "YouTube" | "Instagram";
+    name: "Facebook" | "LinkedIn" | "Instagram";
     icon: React.ComponentType<{ className?: string }>;
     hoverClass: string;
   }
@@ -48,11 +46,6 @@ export const PLATFORM_CONFIG: Record<
     name: "LinkedIn",
     icon: RiLinkedinLine,
     hoverClass: "hover:border-[#0A66C2] hover:text-[#0A66C2] hover:bg-[#0A66C2]/5",
-  },
-  youtube: {
-    name: "YouTube",
-    icon: RiYoutubeLine,
-    hoverClass: "hover:border-[#FF0000] hover:text-[#FF0000] hover:bg-[#FF0000]/5",
   },
   instagram: {
     name: "Instagram",
@@ -68,34 +61,32 @@ export const PLATFORM_CONFIG: Record<
  * Edit your social media links here easily.
  *
  * Rules:
- * 1. Only 'facebook', 'linkedin', 'youtube', and 'instagram' are permitted.
+ * 1. Only 'facebook', 'linkedin', and 'instagram' are permitted.
  * 2. Icons render conditionally: if a platform is left empty or omitted,
  *    its icon will not appear on the website.
  * ─────────────────────────────────────────────────────────────────────────────
  */
 export const socialMediaData: Record<string, CompanySocialLinks> = {
-  // KOLPOKOWSOL (Interior Design & Spatial Architecture)
+  // KOLPOKOWSOL (Consultancy & Construction)
   kolpokowsol: {
     facebook: "https://www.facebook.com/kolpokowsol",
+    linkedin: "https://bd.linkedin.com/company/kolpokowsol",
     instagram:
       "https://www.instagram.com/kolpokowsol?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw==",
-    youtube: "https://www.youtube.com/@Kolpokowsol",
-    // linkedin is omitted, so LinkedIn icon will not render
   },
 
-  // KOLPOPORISOR / KOLPOPORISHOR (Architecture & Consultancy)
+  // KOLPOPORISOR / KOLPOPORISHOR (Consultancy)
   kolpoporisor: {
     facebook: "https://www.facebook.com/kolpoporishor",
+    linkedin: "https://bd.linkedin.com/company/kolpoporishor",
     instagram:
       "https://www.instagram.com/kolpoporishor?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw==",
-    youtube: "https://www.youtube.com/@Kolpoporishor",
-    // linkedin is omitted, so LinkedIn icon will not render
   },
   kolpoporishor: {
     facebook: "https://www.facebook.com/kolpoporishor",
+    linkedin: "https://bd.linkedin.com/company/kolpoporishor",
     instagram:
       "https://www.instagram.com/kolpoporishor?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw==",
-    youtube: "https://www.youtube.com/@Kolpoporishor",
   },
 
   // INEX (Building Materials)
@@ -114,7 +105,7 @@ export const socialMediaData: Record<string, CompanySocialLinks> = {
 /**
  * Retrieves the list of active social channels for a company.
  * Only returns platforms with defined, non-empty URLs in the order:
- * Facebook -> LinkedIn -> YouTube -> Instagram.
+ * Facebook -> LinkedIn -> Instagram.
  */
 export function getSocialChannels(
   companySlugOrLinks?: string | CompanySocialLinks
@@ -124,7 +115,7 @@ export function getSocialChannels(
       ? socialMediaData[companySlugOrLinks] || socialMediaData["omar-and-partners"] || {}
       : companySlugOrLinks || socialMediaData["omar-and-partners"] || {};
 
-  const order: AllowedSocialPlatform[] = ["facebook", "linkedin", "youtube", "instagram"];
+  const order: AllowedSocialPlatform[] = ["facebook", "linkedin", "instagram"];
   const channels: SocialChannelItem[] = [];
 
   for (const platform of order) {

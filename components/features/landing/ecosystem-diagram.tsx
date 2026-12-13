@@ -125,10 +125,10 @@ export function EcosystemDiagram() {
             {/* Content */}
             <div className="flex flex-col flex-1 p-6 gap-4">
               <div>
-                <span className="text-[10px] uppercase tracking-[0.3em] text-primary font-medium">{co.tagline}</span>
+                <span className="text-xs uppercase tracking-[0.3em] text-primary font-medium">{co.tagline}</span>
                 <h3 className="font-heading text-2xl font-medium tracking-tight mt-1 uppercase">{co.name}</h3>
               </div>
-              <p className="text-muted-foreground text-sm leading-relaxed flex-1">{co.desc}</p>
+              <p className="text-muted-foreground text-base leading-relaxed flex-1 text-justify">{co.desc}</p>
 
                 {/* CTA */}
                 <div className="pt-2 mt-auto">

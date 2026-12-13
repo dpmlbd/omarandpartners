@@ -44,14 +44,14 @@ export function Footer() {
                 Omar &amp; Partners
               </span>
             </Link>
-            <p className="text-sm text-background/60 leading-relaxed max-w-xs font-normal">
+            <p className="text-base text-background leading-relaxed max-w-xs font-normal text-justify">
               {siteConfig.description}
             </p>
           </div>
 
           {/* Column 2: Navigate */}
           <div className="md:col-span-2 flex flex-col gap-5">
-            <h4 className="text-xs font-semibold uppercase tracking-[0.25em] text-background/40">Navigate</h4>
+            <h4 className="text-xs font-semibold uppercase tracking-[0.25em] text-background">Navigate</h4>
             <nav className="flex flex-col gap-4">
               {[
                 { label: "Home", href: "/" },
@@ -63,7 +63,7 @@ export function Footer() {
                 { label: "Brand Assets", href: "/brands" },
               ].map((item) => (
                 <Link key={item.href} href={item.href}
-                  className="text-sm text-background/70 hover:text-background transition-colors uppercase tracking-wide font-medium">
+                  className="text-sm text-background hover:text-primary transition-colors uppercase tracking-wide font-medium">
                   {item.label}
                 </Link>
               ))}
@@ -72,18 +72,18 @@ export function Footer() {
 
           {/* Column 3: Legal */}
           <div className="md:col-span-2 flex flex-col gap-5">
-            <h4 className="text-xs font-semibold uppercase tracking-[0.25em] text-background/40">Legal</h4>
+            <h4 className="text-xs font-semibold uppercase tracking-[0.25em] text-background">Legal</h4>
             <nav className="flex flex-col gap-4">
-              <Link href="/legal/privacy-policy" className="text-sm text-background/70 hover:text-background transition-colors uppercase tracking-wide font-medium">
+              <Link href="/legal/privacy-policy" className="text-sm text-background hover:text-primary transition-colors uppercase tracking-wide font-medium">
                 Privacy
               </Link>
-              <Link href="/legal/terms-and-conditions" className="text-sm text-background/70 hover:text-background transition-colors uppercase tracking-wide font-medium">
+              <Link href="/legal/terms-and-conditions" className="text-sm text-background hover:text-primary transition-colors uppercase tracking-wide font-medium">
                 Terms
               </Link>
-              <Link href="/legal/cookie-policy" className="text-sm text-background/70 hover:text-background transition-colors uppercase tracking-wide font-medium">
+              <Link href="/legal/cookie-policy" className="text-sm text-background hover:text-primary transition-colors uppercase tracking-wide font-medium">
                 Cookies
               </Link>
-              <Link href="/admin/login" className="text-sm text-background/70 hover:text-background transition-colors uppercase tracking-wide font-medium">
+              <Link href="/admin/login" className="text-sm text-background hover:text-primary transition-colors uppercase tracking-wide font-medium">
                 Admin
               </Link>
             </nav>
@@ -91,11 +91,11 @@ export function Footer() {
 
           {/* Column 4: Office (Address, Phone & Emails) */}
           <div className="sm:col-span-2 md:col-span-4 flex flex-col gap-5">
-            <h4 className="text-xs font-semibold uppercase tracking-[0.25em] text-background/40">Office</h4>
+            <h4 className="text-xs font-semibold uppercase tracking-[0.25em] text-background">Office</h4>
             <div className="flex flex-col gap-5 text-sm font-normal leading-relaxed">
               <div>
-                <p className="font-medium text-background/80 uppercase tracking-widest text-[10px] mb-1.5">Office Address</p>
-                <p className="text-xs font-light text-background/65 leading-relaxed">
+                <p className="font-medium text-background uppercase tracking-widest text-xs mb-1.5">Office Address</p>
+                <p className="text-sm font-light text-background leading-relaxed">
                   13/A SS Khaled Road (L-4, B-1),<br />
                   Kazir Dewri, Chattogram- 4000, Bangladesh
                 </p>
@@ -104,7 +104,7 @@ export function Footer() {
               <CopyPhone phone="+8801711828646" />
 
               <div>
-                <p className="font-medium text-background/80 uppercase tracking-widest text-[10px] mb-1.5">Email</p>
+                <p className="font-medium text-background uppercase tracking-widest text-xs mb-1.5">Email</p>
                 <div className="flex flex-col gap-1.5">
                   {contactEmails.map((email) => (
                     <a
@@ -112,7 +112,7 @@ export function Footer() {
                       href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-block w-fit text-xs font-mono text-background/70 hover:text-background hover:underline underline-offset-4 transition-colors"
+                      className="inline-block w-fit text-sm font-mono text-background hover:text-primary hover:underline underline-offset-4 transition-colors"
                     >
                       {email}
                     </a>
@@ -126,10 +126,10 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8">
-          <p className="text-xs text-background/40 uppercase tracking-widest font-medium">
+          <p className="text-xs text-background uppercase tracking-widest font-medium">
             &copy; {new Date().getFullYear()} {" "} | Omar &amp; Partners | All rights reserved.
           </p>
-          <p className="text-xs text-background/40 uppercase tracking-widest font-medium">
+          <p className="text-xs text-background uppercase tracking-widest font-medium">
             Made by{" "}
             <a
               href="#"

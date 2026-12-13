@@ -60,7 +60,7 @@
   --secondary: #F5F5F4;
   --secondary-foreground: #1C1917;
   --muted: #F5F3F0; /* Warm stone */
-  --muted-foreground: #78716C; /* Stone gray */
+  --muted-foreground: #000000; /* Pure Dark */
   --accent: #10B981; /* Emerald 500 */
   --accent-foreground: #FFFFFF;
   --destructive: #EF4444;
@@ -83,7 +83,7 @@
   --secondary: #292524;
   --secondary-foreground: #FAFAF9;
   --muted: #292524; /* Dark muted */
-  --muted-foreground: #A8A29E; /* Stone 400 */
+  --muted-foreground: #FFFFFF; /* Pure White */
   --accent: #34D399; /* Emerald 400 */
   --accent-foreground: #0C0A09;
   --destructive: #F87171;

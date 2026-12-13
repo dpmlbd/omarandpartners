@@ -37,22 +37,22 @@ export function CTASection({
     >
       <div className="container mx-auto px-6 md:px-14">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
-          <div className="flex flex-col md:flex-row md:items-center gap-4 flex-1">
+          <div className={cn("flex-1", index && "grid grid-cols-1 md:grid-cols-[auto_1fr] gap-x-4 gap-y-3 items-start")}>
             {index && (
-              <div className="flex flex-row md:flex-col items-center md:items-start gap-3 shrink-0">
-                <span className={cn("font-mono text-[10px] tracking-widest", dark ? "text-background/30" : "text-muted-foreground")}>
+              <div className="flex flex-row md:flex-col items-center md:items-start gap-3 shrink-0 md:pt-1">
+                <span className={cn("font-mono text-xs tracking-widest", dark ? "text-background" : "text-muted-foreground")}>
                   {index}
                 </span>
-                <span className={cn("w-12 h-[1px] md:w-[1px] md:h-12", dark ? "bg-background/10" : "bg-border")} />
+                <span className={cn("w-12 h-[1px] md:w-[1px] md:h-12", dark ? "bg-background/25" : "bg-border")} />
               </div>
             )}
             <div>
               <ScrollReveal>
-                <h2 className="font-heading text-3xl md:text-5xl lg:text-6xl font-semibold tracking-tighter uppercase mb-4 max-w-3xl">
+                <h2 className="font-heading text-3xl md:text-5xl lg:text-6xl font-semibold tracking-tighter uppercase mb-4 max-w-3xl leading-[1.02]">
                   {title}
                 </h2>
                 {subtitle && (
-                  <p className={cn("text-sm md:text-base font-light leading-relaxed max-w-xl", dark ? "text-background/50" : "text-muted-foreground")}>
+                  <p className={cn("text-base font-light leading-relaxed max-w-xl", dark ? "text-background" : "text-muted-foreground")}>
                     {subtitle}
                   </p>
                 )}

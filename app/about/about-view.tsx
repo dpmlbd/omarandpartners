@@ -133,7 +133,7 @@ export function AboutView() {
                   <h2 className="font-heading text-3xl md:text-4xl font-semibold tracking-tighter uppercase mb-6">
                     Company<br />Overview
                   </h2>
-                  <p className="text-muted-foreground text-sm leading-relaxed">
+                  <p className="text-muted-foreground text-base leading-relaxed text-justify">
                     {compHolding?.name || "Omar & Partners"} (ONP) is a multi-disciplinary {compHolding?.description?.toLowerCase() || "holding company"}. Founded in 2015, we have grown into a powerhouse ecosystem of specialized subsidiaries.
                   </p>
                 </ScrollReveal>
@@ -141,12 +141,12 @@ export function AboutView() {
             </div>
             <div className="md:col-span-6 border-l border-border pl-8 md:pl-12 flex flex-col gap-8">
               <ScrollReveal delay={0.2}>
-                <p className="text-muted-foreground text-sm leading-relaxed">
+                <p className="text-muted-foreground text-base leading-relaxed text-justify">
                   Our model is unique: by keeping {comp1?.name} ({comp1?.description}), {comp2?.name} ({comp2?.description}), and {comp3?.name} ({comp3?.description}) under a single parent, we offer clients an integrated service that eliminates fragmentation and maintains absolute quality control from concept to completion.
                 </p>
               </ScrollReveal>
               <ScrollReveal delay={0.3}>
-                <p className="text-muted-foreground text-sm leading-relaxed">
+                <p className="text-muted-foreground text-base leading-relaxed text-justify">
                   Today, we operate across 18 countries, with a portfolio spanning monumental civic buildings, luxury residences, corporate headquarters, hospitality projects, and premium material supply chains.
                 </p>
               </ScrollReveal>
@@ -185,9 +185,9 @@ export function AboutView() {
                     </div>
                     <div className="flex flex-col justify-center p-6 md:p-8 flex-1 border-t sm:border-t-0 sm:border-l border-border">
                       <div>
-                        <span className="text-[10px] uppercase tracking-widest text-primary font-medium block mb-2">{person.role}</span>
+                        <span className="text-xs uppercase tracking-widest text-primary font-medium block mb-2">{person.role}</span>
                         <h3 className="font-heading text-xl md:text-2xl font-medium tracking-tight mb-3">{person.name}</h3>
-                        <p className="text-muted-foreground text-sm leading-relaxed">{person.bio}</p>
+                        <p className="text-muted-foreground text-base leading-relaxed text-justify">{person.bio}</p>
                       </div>
                     </div>
                   </div>
@@ -219,7 +219,7 @@ export function AboutView() {
               <ScrollReveal>
                 <div className="flex items-center gap-3 mb-6">
                   <span className="w-8 h-[1px] bg-accent" />
-                  <span className="text-[10px] uppercase tracking-[0.35em] text-background/40 font-medium">
+                  <span className="text-xs uppercase tracking-[0.35em] text-background font-medium">
                     Message from our CEO
                   </span>
                 </div>
@@ -232,7 +232,7 @@ export function AboutView() {
               </ScrollReveal>
 
               <ScrollReveal delay={0.25}>
-                <div className="flex flex-col gap-5 text-background/70 text-sm md:text-[15px] font-light leading-relaxed">
+                <div className="flex flex-col gap-5 text-background text-base font-light leading-relaxed text-justify">
                   <p>
                     Since we started our journey back in 2015, we have been driven by a single, powerful goal: to become one of Bangladesh&apos;s most trusted partners in architectural and engineering solutions. What started as an ambitious venture with a handful of young architects and engineers has grown into a dynamo multi-disciplinary firm recognized for its dedication to excellence.
                   </p>
@@ -251,13 +251,13 @@ export function AboutView() {
               <ScrollReveal delay={0.35}>
                 <div className="mt-10 pt-8 border-t border-background/10 flex items-end justify-between">
                   <div className="flex flex-col gap-1">
-                    <span className="text-xs uppercase tracking-widest text-background/50 font-mono">
+                    <span className="text-xs uppercase tracking-widest text-background font-mono">
                       Warmly,
                     </span>
                     <span className="font-heading text-2xl md:text-3xl font-medium text-background tracking-tight mt-1">
                       Ar. Abdullah Al Omar
                     </span>
-                    <span className="text-[10px] uppercase tracking-[0.25em] text-accent mt-0.5">
+                    <span className="text-xs uppercase tracking-[0.25em] text-accent mt-0.5">
                       Principal Architect &amp; CEO — Omar &amp; Partners
                     </span>
                   </div>
@@ -322,7 +322,7 @@ export function AboutView() {
               <ScrollReveal>
                 <div className="flex items-center gap-3 mb-6">
                   <span className="w-8 h-[1px] bg-primary" />
-                  <span className="text-[10px] uppercase tracking-[0.35em] text-primary font-bold">
+                  <span className="text-xs uppercase tracking-[0.35em] text-primary font-bold">
                     Words from our COO
                   </span>
                 </div>
@@ -335,7 +335,7 @@ export function AboutView() {
               </ScrollReveal>
 
               <ScrollReveal delay={0.25}>
-                <div className="flex flex-col gap-6 text-foreground/80 text-sm md:text-[15px] font-light leading-relaxed">
+                <div className="flex flex-col gap-6 text-foreground text-base font-light leading-relaxed text-justify">
                   <p>
                     While strategic vision defines our organization&apos;s direction, rigorous operational excellence determines our success. At KOLPOPORISHOR &amp; KOLPOKOWSOL, we have established a highly integrated ecosystem across the core departments—Architecture, Engineering, Construction, Management Consultancy and Supply Chain—to ensure that every project is executed with meticulous precision and compliance.
                   </p>
@@ -357,7 +357,7 @@ export function AboutView() {
                     <span className="font-heading text-2xl md:text-3xl font-semibold text-foreground tracking-tight mt-1">
                       Engr. Mohammad Mohiuddin (Ovi)
                     </span>
-                    <span className="text-[10px] uppercase tracking-[0.25em] text-primary font-semibold mt-0.5">
+                    <span className="text-xs uppercase tracking-[0.25em] text-primary font-semibold mt-0.5">
                       Chief Operating Officer (COO) — KOLPOPORISHOR &amp; KOLPOKOWSOL
                     </span>
                   </div>
@@ -379,9 +379,9 @@ export function AboutView() {
               <div className="flex flex-col gap-6 p-10 md:p-14 bg-foreground text-background h-full">
                 <div className="flex items-center gap-3">
                   <span className="w-6 h-[1px] bg-primary" />
-                  <span className="text-[10px] uppercase tracking-[0.3em] text-background/40">Mission</span>
+                  <span className="text-[10px] uppercase tracking-[0.3em] text-background">Mission</span>
                 </div>
-                <p className="font-heading text-xl sm:text-2xl md:text-3xl font-light leading-snug tracking-tight text-background">
+                <p className="font-heading text-xl sm:text-2xl md:text-3xl font-light leading-snug tracking-tight text-background text-justify">
                   To be Bangladesh&apos;s premier catalyst in architecture and engineering—maximizing value for clients, society, and the environment through innovative, sustainable design.
                 </p>
               </div>
@@ -393,7 +393,7 @@ export function AboutView() {
                   <span className="w-6 h-[1px] bg-primary" />
                   <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Vision</span>
                 </div>
-                <p className="font-heading text-xl sm:text-2xl md:text-3xl font-light leading-snug tracking-tight text-foreground">
+                <p className="font-heading text-xl sm:text-2xl md:text-3xl font-light leading-snug tracking-tight text-foreground text-justify">
                   To lead the industry by fostering a highly trained, multi-disciplinary team driven by excellence. We commit to delivering superior quality, exceptional client care, and synchronized execution while keeping environmental safety at the core of everything we build.
                 </p>
               </div>
@@ -424,11 +424,11 @@ export function AboutView() {
                   <div className="md:col-span-4 flex flex-col gap-3">
                     <div className="flex items-center gap-3 mb-2">
                       <span className="w-8 h-[1px] bg-primary" />
-                      <span className="text-[10px] uppercase tracking-[0.35em] text-background/40 font-medium">Core Values</span>
+                      <span className="text-xs uppercase tracking-[0.35em] text-background font-medium">Core Values</span>
                     </div>
                   </div>
                   <div className="md:col-span-8 flex items-center">
-                    <p className="text-background/70 text-sm md:text-[15px] font-light leading-[1.9] border-l border-background/10 pl-8">
+                    <p className="text-background text-base font-light leading-[1.9] border-l border-background/10 pl-8 text-justify">
                       Our core values center on nurturing creativity and talent to deliver visionary, fresh architectural designs while maintaining absolute, client-centric excellence and reliability. By championing synergy and collaboration, we break down disciplinary walls to ensure seamless, flawless project execution. Above all, sustainability guides our practice, ensuring we design with deep environmental responsibility to thoughtfully develop our cities and country.
                     </p>
                   </div>
@@ -452,11 +452,11 @@ export function AboutView() {
                   <div className="md:col-span-4 flex flex-col gap-3">
                     <div className="flex items-center gap-3 mb-2">
                       <span className="w-8 h-[1px] bg-primary" />
-                      <span className="text-[10px] uppercase tracking-[0.35em] text-muted-foreground font-medium">Strategy</span>
+                      <span className="text-xs uppercase tracking-[0.35em] text-muted-foreground font-medium">Strategy</span>
                     </div>
                   </div>
                   <div className="md:col-span-8 flex items-center">
-                    <p className="text-muted-foreground text-sm md:text-[15px] font-light leading-[1.9] border-l border-border pl-8">
+                    <p className="text-muted-foreground text-base font-light leading-[1.9] border-l border-border pl-8 text-justify">
                       Our strategy centers on driving steady organizational growth at a targeted rate of 10% annually. We achieve this by nurturing creative exercises and generating innovative ideas that expand our services into advanced global markets, while simultaneously upholding our unique identity and competitive edge in the local market to actively shape future developments.
                     </p>
                   </div>
@@ -480,11 +480,11 @@ export function AboutView() {
                   <div className="relative flex gap-8 md:gap-16 pb-12 group">
                     <div className="absolute -left-[5px] top-1 w-[10px] h-[10px] border-2 border-border bg-background group-hover:border-primary group-hover:bg-primary transition-all duration-300 z-10" />
                     <div className="w-20 md:w-28 pl-6 shrink-0">
-                      <span className="font-mono text-xs text-foreground font-medium">{item.year}</span>
+                      <span className="font-mono text-sm text-foreground font-medium">{item.year}</span>
                     </div>
                     <div className="flex-1 pb-12 border-b border-border/30 last:border-0">
                       <h4 className="font-heading text-xl font-medium tracking-tight uppercase mb-2">{item.title}</h4>
-                      <p className="text-muted-foreground text-sm leading-relaxed">{item.desc}</p>
+                      <p className="text-muted-foreground text-base leading-relaxed text-justify">{item.desc}</p>
                     </div>
                   </div>
                 </ScrollReveal>

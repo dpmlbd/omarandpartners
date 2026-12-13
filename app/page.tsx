@@ -40,7 +40,7 @@ export default async function HomePage() {
           <SectionHeader index="02" title="About ONP" subtitle="We don&apos;t just design buildings; we engineer experiences that stand the test of time." />
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8 items-start mt-8 md:mt-12">
-            <div className="md:col-span-4 flex flex-col gap-5 text-muted-foreground text-sm font-light leading-relaxed">
+            <div className="md:col-span-4 flex flex-col gap-5 text-muted-foreground text-base font-light leading-relaxed text-justify">
               <ScrollReveal delay={0.2}>
                 <p>Founded on the principles of structural integrity and aesthetic perfection, Omar &amp; Partners has grown into a multi-disciplinary powerhouse.</p>
               </ScrollReveal>
@@ -53,7 +53,7 @@ export default async function HomePage() {
               </Link>
               </ScrollReveal>
             </div>
-            <div className="md:col-span-6 md:col-start-7 flex flex-col gap-5 text-muted-foreground text-sm font-light leading-relaxed">
+            <div className="md:col-span-6 md:col-start-7 flex flex-col gap-5 text-muted-foreground text-base font-light leading-relaxed text-justify">
               <ScrollReveal delay={0.5}>
                 <p>
                   Our model is unique: by keeping {comp1?.name} ({comp1?.description}), {comp2?.name} ({comp2?.description}), and {comp3?.name} ({comp3?.description}) under a single parent, we offer clients an integrated service that eliminates fragmentation and maintains absolute quality control from concept to completion.
@@ -96,7 +96,7 @@ export default async function HomePage() {
                 <h3 className="font-heading text-2xl md:text-3xl font-medium tracking-tight mb-2">
                   Selected Works Coming Soon
                 </h3>
-                <p className="text-muted-foreground text-xs md:text-sm font-light max-w-md leading-relaxed">
+                <p className="text-muted-foreground text-sm md:text-base font-light max-w-md leading-relaxed">
                   Our portfolio of architectural and construction commissions is currently being updated. Visit our individual division portfolios for full project archives.
                 </p>
               </div>
@@ -131,7 +131,7 @@ export default async function HomePage() {
                   </div>
                   <div>
                     <h4 className="font-heading text-xl font-medium uppercase tracking-tight mb-3">{item.title}</h4>
-                    <p className="text-muted-foreground text-sm leading-relaxed">{item.desc}</p>
+                    <p className="text-muted-foreground text-base leading-relaxed text-justify">{item.desc}</p>
                   </div>
                   {item.image && (
                     <div className="relative h-44 overflow-hidden border border-border mt-auto">
@@ -166,7 +166,7 @@ export default async function HomePage() {
                     <span className="text-[10px] font-semibold uppercase tracking-widest text-primary">{item.tag}</span>
                     <h3 className="font-heading text-xl md:text-2xl font-medium leading-tight group-hover:text-primary transition-colors flex-1">{item.title}</h3>
                     <div className="flex items-center justify-between border-t border-border pt-5">
-                      <span className="text-xs text-muted-foreground">{item.date}</span>
+                      <span className="text-sm text-muted-foreground">{item.date}</span>
                       <RiArrowRightLine size={14} className="text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all duration-200" />
                     </div>
                   </Link>

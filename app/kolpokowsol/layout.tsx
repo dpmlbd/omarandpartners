@@ -23,13 +23,13 @@ export default function KolpokowsolLayout({
 
         {/* ── CTA SECTION ───────────────────────────────────────────────── */}
         <section className="py-24 md:py-32 bg-foreground text-background border-t border-border">
-          <div className="container mx-auto px-6 md:px-14 flex flex-col md:flex-row justify-between items-center gap-10">
-            <ScrollReveal>
+          <div className="container mx-auto px-6 md:px-14 flex flex-col md:flex-row justify-between items-start md:items-center gap-10">
+            <ScrollReveal className="w-auto">
               <h2 className="font-heading text-3xl md:text-5xl font-semibold tracking-tighter uppercase max-w-2xl">
                 Begin your interior journey
               </h2>
             </ScrollReveal>
-            <ScrollReveal delay={0.2}>
+            <ScrollReveal delay={0.2} className="w-auto shrink-0">
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-3 border border-background/20 text-background px-6 py-4 text-xs uppercase tracking-widest hover:bg-primary hover:border-primary transition-all duration-300 group shrink-0"

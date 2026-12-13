@@ -30,19 +30,17 @@ export function SectionHeader({
             className
           )}
         >
-          <div className="flex flex-col md:flex-row md:items-end gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-x-4 gap-y-3">
             <div className="flex flex-row md:flex-col items-center md:items-start gap-3 shrink-0">
-              <span className="font-mono text-[10px] text-muted-foreground tracking-widest">{index}</span>
+              <span className="font-mono text-xs text-muted-foreground tracking-widest">{index}</span>
               <span className="w-12 h-[1px] md:w-[1px] md:h-12 bg-border" />
             </div>
-            <div>
-              <h2 className="font-heading text-3xl md:text-5xl font-semibold tracking-tighter uppercase">
-                {title}
-              </h2>
-              {subtitle && (
-                <p className="mt-3 text-muted-foreground text-sm max-w-lg">{subtitle}</p>
-              )}
-            </div>
+            <h2 className="md:self-end font-heading text-3xl md:text-5xl font-semibold tracking-tighter uppercase leading-none">
+              {title}
+            </h2>
+            {subtitle && (
+              <p className="md:col-start-2 text-muted-foreground text-base max-w-2xl leading-relaxed">{subtitle}</p>
+            )}
           </div>
           {children && (
             <div className="hidden md:flex justify-end shrink-0">

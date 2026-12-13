@@ -257,8 +257,8 @@ export function AboutView() {
                     <span className="font-heading text-2xl md:text-3xl font-medium text-background tracking-tight mt-1">
                       Ar. Abdullah Al Omar
                     </span>
-                    <span className="text-xs uppercase tracking-[0.25em] text-accent mt-0.5">
-                      Principal Architect &amp; CEO — Omar &amp; Partners
+                    <span className="text-sm md:text-base uppercase tracking-[0.18em] text-accent font-medium mt-1">
+                      Principal Architect &amp; CEO
                     </span>
                   </div>
                   <span className="hidden md:block w-20 h-[1px] bg-accent/40" />
@@ -357,8 +357,8 @@ export function AboutView() {
                     <span className="font-heading text-2xl md:text-3xl font-semibold text-foreground tracking-tight mt-1">
                       Engr. Mohammad Mohiuddin (Ovi)
                     </span>
-                    <span className="text-xs uppercase tracking-[0.25em] text-primary font-semibold mt-0.5">
-                      Chief Operating Officer (COO) — KOLPOPORISHOR &amp; KOLPOKOWSOL
+                    <span className="text-sm md:text-base uppercase tracking-[0.18em] text-primary font-semibold mt-1">
+                      Chief Operating Officer (COO)
                     </span>
                   </div>
                   <span className="hidden md:block w-20 h-[1px] bg-primary/40" />

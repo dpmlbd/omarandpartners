@@ -8,6 +8,7 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { BentoGallery, type BentoGalleryItem } from "@/components/ui/bento-gallery";
 import { SocialChannelsSection } from "@/components/ui/social-channels-section";
 import { CompanyProjectsFilter } from "@/components/features/companies/company-projects-filter";
+import { CoreCapabilitiesGrid } from "@/components/features/companies/core-capabilities-grid";
 import { getPublicCompanyGalleryAction } from "@/lib/actions/public-projects";
 import { kolpoporishorCapabilities as capabilities, coreCapabilitiesIntro } from "@/static-data/divisions";
 import { siteConfig } from "@/config/site";
@@ -136,17 +137,7 @@ export default function KolpoporishorPage() {
             </ScrollReveal>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {capabilities.map((cap, i) => (
-              <ScrollReveal key={cap.id} delay={i * 0.08} className="h-full">
-                <div className="flex flex-col gap-4 p-6 md:p-8 bg-background border border-border hover:border-primary/40 hover:bg-secondary/20 transition-all duration-300 h-full">
-                  <span className="text-xs uppercase tracking-widest text-primary font-semibold">{cap.id}</span>
-                  <h3 className="font-heading text-lg font-medium uppercase tracking-tight">{cap.title}</h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed text-justify">{cap.desc}</p>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
+          <CoreCapabilitiesGrid capabilities={capabilities} />
         </div>
       </section>
 

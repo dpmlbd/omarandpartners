@@ -27,7 +27,7 @@ export function SelectedWorksShowcase({ projects }: SelectedWorksShowcaseProps) 
         >
           {/* Image */}
           <div className="relative lg:col-span-7 aspect-[16/10] lg:aspect-auto lg:min-h-[420px] overflow-hidden bg-secondary">
-            <ParallaxLayer offset={18} className="w-full h-[116%] -top-[8%]">
+            <ParallaxLayer offset={18} className="absolute inset-x-0 -top-[8%] h-[116%]">
               <Image
                 src={featured.image}
                 alt={featured.title}

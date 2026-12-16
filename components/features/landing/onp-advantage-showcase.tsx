@@ -29,7 +29,7 @@ export function OnpAdvantageShowcase({ items }: OnpAdvantageShowcaseProps) {
                 } border-border`}
               >
                 {item.image && (
-                  <ParallaxLayer offset={18} className="w-full h-[116%] -top-[8%]">
+                  <ParallaxLayer offset={18} className="absolute inset-x-0 -top-[8%] h-[116%]">
                     <Image
                       src={item.image}
                       alt={item.title}

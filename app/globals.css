@@ -135,3 +135,9 @@
                       linear-gradient(to bottom, #44403c 1px, transparent 1px);
   }
 }
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

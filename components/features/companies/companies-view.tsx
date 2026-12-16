@@ -253,7 +253,7 @@ export function CompaniesView({
                         {model.index}
                       </span>
                       <span className="h-4 w-[1px] bg-border" />
-                      <span className={`font-mono text-[10px] uppercase tracking-widest ${model.highlight ? "text-primary font-medium" : "text-muted-foreground"}`}>
+                      <span className={`font-mono text-xs uppercase tracking-widest ${model.highlight ? "text-primary font-medium" : "text-muted-foreground"}`}>
                         {model.tag}
                       </span>
                     </div>

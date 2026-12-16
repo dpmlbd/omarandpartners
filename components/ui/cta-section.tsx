@@ -52,7 +52,7 @@ export function CTASection({
                   {title}
                 </h2>
                 {subtitle && (
-                  <p className={cn("text-base font-light leading-relaxed max-w-xl", dark ? "text-background" : "text-muted-foreground")}>
+                  <p className={cn("text-[15px] font-light leading-relaxed max-w-xl", dark ? "text-background" : "text-muted-foreground")}>
                     {subtitle}
                   </p>
                 )}

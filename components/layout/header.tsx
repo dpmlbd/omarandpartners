@@ -19,22 +19,25 @@ export function Header() {
   const pathParts = pathname.split("/").filter(Boolean);
   const companySlug = pathParts[0];
   const companyName = siteConfig.companies.find(c => c.href === `/${companySlug}`)?.name;
+  const isHeroRoute = ["/", "/about", "/kolpoporishor", "/kolpokowsol", "/inex"].includes(pathname);
+  const isTransparentHero = isHeroRoute && !isScrolled;
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out border-b border-transparent",
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out border-b",
         isScrolled
-          ? "bg-background/80 backdrop-blur-xl border-border py-4"
-          : "bg-transparent py-6"
+          ? "bg-background border-border py-4 shadow-sm"
+          : "bg-transparent border-transparent py-6"
       )}
     >
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
@@ -46,27 +49,82 @@ export function Header() {
             height={32}
             className="w-8 h-8 object-contain shrink-0 transition-transform duration-500 group-hover:scale-95"
           />
-          <span className="font-heading text-lg md:text-xl font-bold tracking-tighter uppercase text-foreground whitespace-nowrap">
-            Omar &amp; Partners{companyName && <span className="text-muted-foreground font-normal"> | {companyName}</span>}
+          <span className={cn(
+            "font-heading text-lg md:text-xl font-bold tracking-tighter uppercase whitespace-nowrap transition-colors duration-300",
+            isTransparentHero ? "text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)]" : "text-foreground"
+          )}>
+            Omar &amp; Partners{companyName && <span className={cn("font-normal", isTransparentHero ? "text-white/80" : "text-muted-foreground")}> | {companyName}</span>}
           </span>
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-6 lg:gap-8">
-          <Link href="/" className="relative text-sm font-medium tracking-wide uppercase group">
-            <span className={cn("transition-colors duration-300", pathname === "/" ? "text-primary" : "text-foreground group-hover:text-primary")}>Home</span>
+        <nav className="hidden md:flex items-center gap-5 lg:gap-7">
+          <Link
+            href="/"
+            className={cn(
+              "relative text-sm font-medium tracking-wide uppercase group px-3 py-1.5 transition-colors duration-300",
+              pathname === "/"
+                ? "bg-primary text-primary-foreground"
+                : isTransparentHero
+                ? "text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)] hover:text-primary"
+                : "text-foreground hover:text-primary"
+            )}
+          >
+            <span className="relative inline-block">
+              Home
+              {pathname !== "/" && (
+                <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-300 ease-out" />
+              )}
+            </span>
           </Link>
-          <Link href="/about" className="relative text-sm font-medium tracking-wide uppercase group">
-            <span className={cn("transition-colors duration-300", pathname.startsWith("/about") ? "text-primary" : "text-foreground group-hover:text-primary")}>About</span>
+          <Link
+            href="/about"
+            className={cn(
+              "relative text-sm font-medium tracking-wide uppercase group px-3 py-1.5 transition-colors duration-300",
+              pathname.startsWith("/about")
+                ? "bg-primary text-primary-foreground"
+                : isTransparentHero
+                ? "text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)] hover:text-primary"
+                : "text-foreground hover:text-primary"
+            )}
+          >
+            <span className="relative inline-block">
+              About
+              {!pathname.startsWith("/about") && (
+                <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-300 ease-out" />
+              )}
+            </span>
           </Link>
           
           {/* Companies Dropdown */}
           <div className="relative group">
-            <Link href="/companies" className="relative text-sm font-medium tracking-wide uppercase text-foreground group-hover:text-primary transition-colors py-6 flex items-center gap-1">
-              Companies
-              <RiArrowDownSLine size={16} className="text-foreground group-hover:text-primary transition-transform duration-300 group-hover:-rotate-180" />
+            <Link
+              href="/companies"
+              className={cn(
+                "relative text-sm font-medium tracking-wide uppercase transition-colors px-3 py-1.5 flex items-center gap-1",
+                pathname.startsWith("/companies") || pathname.startsWith("/kolpoporishor") || pathname.startsWith("/kolpokowsol") || pathname.startsWith("/inex")
+                  ? "bg-primary text-primary-foreground"
+                  : isTransparentHero
+                  ? "text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)] group-hover:text-primary"
+                  : "text-foreground group-hover:text-primary"
+              )}
+            >
+              <span className="relative inline-block">
+                Companies
+                {!(pathname.startsWith("/companies") || pathname.startsWith("/kolpoporishor") || pathname.startsWith("/kolpokowsol") || pathname.startsWith("/inex")) && (
+                  <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-300 ease-out" />
+                )}
+              </span>
+              <RiArrowDownSLine size={16} className={cn(
+                "transition-transform duration-300 group-hover:-rotate-180",
+                pathname.startsWith("/companies") || pathname.startsWith("/kolpoporishor") || pathname.startsWith("/kolpokowsol") || pathname.startsWith("/inex")
+                  ? "text-primary-foreground"
+                  : isTransparentHero
+                  ? "text-white group-hover:text-primary"
+                  : "text-foreground group-hover:text-primary"
+              )} />
             </Link>
-            <div className="absolute top-[3.5rem] left-1/2 -translate-x-1/2 w-56 bg-background border border-border/50 rounded-md shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 flex flex-col overflow-hidden backdrop-blur-xl p-2 gap-1 z-50">
+            <div className="absolute top-[2.75rem] left-1/2 -translate-x-1/2 w-56 bg-background border border-border/50 rounded-md shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 flex flex-col overflow-hidden backdrop-blur-xl p-2 gap-1 z-50">
               {siteConfig.companies.slice(1).map((company) => (
                 <Link key={company.href} href={company.href} className="px-4 py-3 rounded-md text-sm font-medium hover:bg-secondary hover:text-primary transition-colors flex flex-col gap-1">
                   <span className="uppercase tracking-wider">{company.name}</span>
@@ -82,20 +140,35 @@ export function Header() {
             </div>
           </div>
 
-          <Link href="/contact" className="relative text-sm font-medium tracking-wide uppercase group">
-            <span className={cn("transition-colors duration-300", pathname.startsWith("/contact") ? "text-primary" : "text-foreground group-hover:text-primary")}>Contact</span>
+          <Link
+            href="/contact"
+            className={cn(
+              "relative text-sm font-medium tracking-wide uppercase group px-3 py-1.5 transition-colors duration-300",
+              pathname.startsWith("/contact")
+                ? "bg-primary text-primary-foreground"
+                : isTransparentHero
+                ? "text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)] hover:text-primary"
+                : "text-foreground hover:text-primary"
+            )}
+          >
+            <span className="relative inline-block">
+              Contact
+              {!pathname.startsWith("/contact") && (
+                <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-primary group-hover:w-full transition-all duration-300 ease-out" />
+              )}
+            </span>
           </Link>
 
-          <div className="ml-2 lg:ml-4 pl-4 lg:pl-6 border-l border-border flex items-center">
-            <ThemeToggle />
+          <div className={cn("ml-2 lg:ml-4 pl-4 lg:pl-6 border-l flex items-center", isTransparentHero ? "border-white/25" : "border-border")}>
+            <ThemeToggle className={isTransparentHero ? "text-white hover:bg-white/10" : undefined} />
           </div>
         </nav>
 
         {/* Mobile Actions */}
         <div className="flex md:hidden items-center gap-1 z-[60]">
-          <ThemeToggle />
+          <ThemeToggle className={isTransparentHero ? "text-white hover:bg-white/10" : undefined} />
           <button
-            className="p-2 -mr-2 text-foreground"
+            className={cn("p-2 -mr-2 transition-colors", isTransparentHero ? "text-white" : "text-foreground")}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle Menu"
           >

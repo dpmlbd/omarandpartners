@@ -307,9 +307,9 @@ export function BrandsView() {
                 <div className="pt-6 flex flex-col md:flex-row md:items-baseline justify-between gap-4">
                   <div className="w-48 shrink-0">
                     <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground block">Body &amp; Editorial</span>
-                    <span className="font-mono text-[10px] text-muted-foreground/70">15px / 1.6 Line Height</span>
+                    <span className="font-mono text-xs text-muted-foreground/80">15px Body / 14px Cards</span>
                   </div>
-                  <p className="flex-1 font-sans text-sm md:text-base font-light text-muted-foreground leading-relaxed max-w-2xl">
+                  <p className="flex-1 font-sans text-[15px] font-light text-muted-foreground leading-relaxed max-w-2xl">
                     Every spatial intervention begins with structural honesty, material provenance, and environmental harmony. Our typography reinforces this architectural clarity.
                   </p>
                 </div>
@@ -317,7 +317,7 @@ export function BrandsView() {
                 <div className="pt-6 flex flex-col md:flex-row md:items-baseline justify-between gap-4">
                   <div className="w-48 shrink-0">
                     <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground block">Technical Index</span>
-                    <span className="font-mono text-[10px] text-muted-foreground/70">10px — 12px Mono</span>
+                    <span className="font-mono text-xs text-muted-foreground/80">12px Mono / Labels</span>
                   </div>
                   <div className="flex-1 font-mono text-xs tracking-[0.25em] text-foreground uppercase">
                     [01_ARCH] &bull; 40.7128&deg; N, 74.0060&deg; W &bull; EST. 2024

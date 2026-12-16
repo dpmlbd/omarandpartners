@@ -128,7 +128,7 @@ export function EcosystemDiagram() {
                 <span className="text-xs uppercase tracking-[0.3em] text-primary font-medium">{co.tagline}</span>
                 <h3 className="font-heading text-2xl font-medium tracking-tight mt-1 uppercase">{co.name}</h3>
               </div>
-              <p className="text-muted-foreground text-base leading-relaxed flex-1 text-justify">{co.desc}</p>
+              <p className="text-muted-foreground text-[15px] leading-relaxed flex-1 text-justify">{co.desc}</p>
 
                 {/* CTA */}
                 <div className="pt-2 mt-auto">

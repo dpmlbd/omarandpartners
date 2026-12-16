@@ -34,7 +34,7 @@ export default function KolpoporishorPage() {
     <div className="flex flex-col w-full overflow-hidden">
 
       {/* ── HERO SECTION ──────────────────────────────────────── */}
-      <section className="relative w-full overflow-hidden -mt-24" style={{ height: "100vh", minHeight: "700px" }}>
+      <section className="relative w-full overflow-hidden" style={{ height: "100vh", minHeight: "700px" }}>
 
         {/* Full-bleed background image */}
         <motion.div
@@ -53,17 +53,31 @@ export default function KolpoporishorPage() {
           />
         </motion.div>
 
-        {/* Dark overlays for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70 z-[1]" />
-
         {/* Text content overlaid on image */}
         <div className="relative z-10 h-full flex flex-col justify-center items-center text-center container mx-auto px-6 md:px-14">
-          <div className="flex flex-col items-center text-center w-full max-w-5xl">
+          <div className="relative flex flex-col items-center text-center w-full max-w-5xl py-10">
+            <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.45)_0%,transparent_70%)]" />
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="relative w-20 h-20 md:w-28 md:h-28 mb-5"
+            >
+              <Image
+                src="/logos/kolpoporishor-logo.svg"
+                alt="Kolpoporishor Logo"
+                fill
+                unoptimized
+                priority
+                className="object-contain"
+              />
+            </motion.div>
+
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="font-heading font-bold leading-none tracking-tight whitespace-nowrap"
+              className="font-heading font-bold leading-none tracking-tight whitespace-nowrap drop-shadow-[0_4px_20px_rgba(0,0,0,0.75)]"
               style={{ fontSize: "clamp(2.8rem, 7vw, 6.5rem)", color: "#407CBE" }}
             >
               Kolpoporishor
@@ -73,7 +87,7 @@ export default function KolpoporishorPage() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.35 }}
-              className="text-white/85 text-base md:text-xl lg:text-2xl font-light tracking-wide mt-4"
+              className="text-white text-base md:text-xl lg:text-2xl font-light tracking-wide mt-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
             >
               {companyInfo?.description || "Consultancy"}
             </motion.p>
@@ -94,7 +108,7 @@ export default function KolpoporishorPage() {
                 </h3>
               </ScrollReveal>
             </div>
-            <div className="md:col-span-7 md:border-l md:border-border md:pl-10 lg:pl-12 text-muted-foreground text-base font-light leading-relaxed flex flex-col gap-5 text-justify">
+            <div className="md:col-span-7 md:border-l md:border-border md:pl-10 lg:pl-12 text-muted-foreground text-[15px] font-light leading-relaxed flex flex-col gap-5 text-justify">
               <ScrollReveal delay={0.2}>
                 <p>{companyInfo?.name || "Kolpoporishor"} is the {companyInfo?.description?.toLowerCase() || "consultancy"} arm of the Omar &amp; Partners ecosystem. We craft solutions that harmonize with their environment while pushing the boundaries of spatial experience.</p>
               </ScrollReveal>
@@ -116,7 +130,7 @@ export default function KolpoporishorPage() {
 
           <div className="mb-12">
             <ScrollReveal delay={0.1}>
-              <p className="text-muted-foreground text-base md:text-lg font-light leading-relaxed text-justify">
+              <p className="text-muted-foreground text-[15px] font-light leading-relaxed text-justify">
                 {coreCapabilitiesIntro}
               </p>
             </ScrollReveal>
@@ -128,7 +142,7 @@ export default function KolpoporishorPage() {
                 <div className="flex flex-col gap-4 p-6 md:p-8 bg-background border border-border hover:border-primary/40 hover:bg-secondary/20 transition-all duration-300 h-full">
                   <span className="text-xs uppercase tracking-widest text-primary font-semibold">{cap.id}</span>
                   <h3 className="font-heading text-lg font-medium uppercase tracking-tight">{cap.title}</h3>
-                  <p className="text-muted-foreground text-base leading-relaxed text-justify">{cap.desc}</p>
+                  <p className="text-muted-foreground text-sm leading-relaxed text-justify">{cap.desc}</p>
                 </div>
               </ScrollReveal>
             ))}

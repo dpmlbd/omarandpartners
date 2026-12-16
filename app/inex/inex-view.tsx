@@ -12,7 +12,7 @@ export function InexComingSoonView() {
   const letters = "INEX".split("");
 
   return (
-    <div className="relative min-h-[calc(100vh-6rem)] flex flex-col items-center justify-center overflow-hidden bg-[#0C0A09] py-16 md:py-24">
+    <div className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-[#0C0A09] pt-24 pb-16 md:pb-24">
 
       {/* ── Grain / noise texture overlay ────────────────────────────── */}
       <div

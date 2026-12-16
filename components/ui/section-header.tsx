@@ -39,7 +39,7 @@ export function SectionHeader({
               {title}
             </h2>
             {subtitle && (
-              <p className="md:col-start-2 text-muted-foreground text-base max-w-2xl leading-relaxed">{subtitle}</p>
+              <p className="md:col-start-2 text-muted-foreground text-[15px] max-w-2xl leading-relaxed">{subtitle}</p>
             )}
           </div>
           {children && (

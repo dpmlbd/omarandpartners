@@ -44,7 +44,7 @@ export function Footer() {
                 Omar &amp; Partners
               </span>
             </Link>
-            <p className="text-base text-background leading-relaxed max-w-xs font-normal text-justify">
+            <p className="text-sm text-background leading-relaxed max-w-xs font-normal text-justify">
               {siteConfig.description}
             </p>
           </div>

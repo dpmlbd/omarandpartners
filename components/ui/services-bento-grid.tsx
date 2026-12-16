@@ -74,7 +74,7 @@ export function ServicesBentoGrid({ services }: ServicesBentoGridProps) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10" />
                 <div className="absolute bottom-5 left-5 right-5 z-10">
-                  <p className="text-[10px] uppercase tracking-widest text-primary font-mono font-medium mb-1">Operating Studio</p>
+                  <p className="text-xs uppercase tracking-widest text-primary font-mono font-medium mb-1">Operating Studio</p>
                   <h3 className="font-heading text-white font-medium tracking-tight text-base md:text-xl uppercase">{service.title}</h3>
                 </div>
               </>

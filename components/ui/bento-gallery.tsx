@@ -50,7 +50,7 @@ export function BentoGallery({
         <div className="pb-10 border-b border-border/60">
           <div className="flex items-center gap-2 mb-3">
             <span className="w-5 h-[1px] bg-primary" />
-            <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-primary font-medium">
+            <span className="font-mono text-xs uppercase tracking-[0.3em] text-primary font-medium">
               {badge}
             </span>
           </div>
@@ -58,7 +58,7 @@ export function BentoGallery({
             {title}
           </h2>
           {description && (
-            <p className="text-muted-foreground text-sm font-light leading-relaxed max-w-xl mt-2">
+            <p className="text-muted-foreground text-[15px] font-light leading-relaxed max-w-xl mt-2">
               {description}
             </p>
           )}
@@ -67,13 +67,13 @@ export function BentoGallery({
         {/* Bento Grid */}
         {items.length === 0 ? (
           <div className="border border-border bg-card/20 p-12 md:p-16 flex flex-col items-center justify-center text-center mt-10">
-            <span className="font-mono text-[10px] tracking-widest uppercase text-primary mb-2">
+            <span className="font-mono text-xs tracking-widest uppercase text-primary mb-2">
               Portfolio In Curation
             </span>
             <h3 className="font-heading text-xl md:text-2xl font-medium tracking-tight mb-2">
               Visual Archive Coming Soon
             </h3>
-            <p className="text-muted-foreground text-xs md:text-sm font-light max-w-md leading-relaxed">
+            <p className="text-muted-foreground text-sm font-light max-w-md leading-relaxed">
               Imagery from current and completed commissions will appear here once published.
             </p>
           </div>

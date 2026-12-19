@@ -3,7 +3,6 @@ export * from "./landing";
 export * from "./about";
 export * from "./companies";
 export * from "./divisions";
-export * from "./gallery";
 export * from "./brands";
 export * from "./careers";
 export * from "./faqs";

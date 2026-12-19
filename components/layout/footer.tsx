@@ -132,10 +132,12 @@ export function Footer() {
           <p className="text-xs text-background uppercase tracking-widest font-medium">
             Made by{" "}
             <a
-              href="#"
+              href="https://trefoilix.com/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-primary font-semibold hover:underline underline-offset-4 transition-colors"
             >
-              COLDLABS
+              Trefoilix Technologies
             </a>
           </p>
         </div>

@@ -29,7 +29,7 @@ export function ParallaxLayer({
 
   return (
     <div ref={ref} className={cn("relative", className)}>
-      <motion.div style={{ y }} className="w-full h-full will-change-transform">
+      <motion.div style={{ y }} className="relative w-full h-full will-change-transform">
         {children}
       </motion.div>
     </div>
